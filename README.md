@@ -10,6 +10,13 @@ Fitur:
 - Invoice & Faktur Pajak: nomor faktur, DPP, PPN, PPh terutang, status e-Faktur
 - Offline penuh: Tailwind, FontAwesome, dan font di-vendor lokal (Electron & APK tidak butuh internet)
 
+## Download
+
+Release publik: **https://github.com/anggasastra/kalkulator-pajak-rab-tht/releases/tag/v1.0.0**
+
+- Windows (installer NSIS): `Kalkulator.Pajak.RAB.THT.Setup.1.0.0.exe`
+- Android (APK sideload): `Kalkulator.Pajak.RAB.THT-v1.0.apk`
+
 ## Build
 
 ```bash
