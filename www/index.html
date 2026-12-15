@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Pajak & RAB - CV. TRI HASTA TUNGGALINDO</title>
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+    <!-- Tailwind CSS (vendored offline) -->
+    <script src="assets/vendor/tailwind.min.js"></script>
+    <!-- Fonts: Inter & JetBrains Mono (vendored offline) -->
+    <link href="assets/vendor/fonts/fonts.css" rel="stylesheet">
+    <!-- Font Awesome Icons (vendored offline) -->
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        industrial: {
+                            950: '#090e1a',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        amberpro: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .tab-view {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Standardized Button System (Seragam, Proporsional & Responsif) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            padding: 0.5625rem 0.95rem;
+            font-size: 0.75rem;
+            line-height: 1.25;
+            min-height: 2.375rem;
+            transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn svg, .btn i {
+            width: 14px;
+            height: 14px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .btn-sm {
+            padding: 0.45rem 0.75rem;
+            font-size: 0.72rem;
+            min-height: 2.125rem;
+            border-radius: 0.625rem;
+        }
+        .btn-xs {
+            padding: 0.325rem 0.6rem;
+            font-size: 0.68rem;
+            min-height: 1.85rem;
+            border-radius: 0.5rem;
+        }
+        .btn-primary {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+        }
+        .btn-primary:hover {
+            background-color: #1e293b;
+            border-color: #1e293b;
+        }
+        .btn-amber {
+            background-color: #f59e0b;
+            color: #090e1a;
+            border-color: #f59e0b;
+            box-shadow: 0 1px 2px rgba(245, 158, 11, 0.2);
+        }
+        .btn-amber:hover {
+            background-color: #fbbf24;
+            border-color: #fbbf24;
+        }
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        .btn-success {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #059669;
+        }
+        .btn-success:hover {
+            background-color: #047857;
+            border-color: #047857;
+        }
+        .btn-danger {
+            background-color: #fff1f2;
+            color: #e11d48;
+            border-color: #fecdd3;
+        }
+        .btn-danger:hover {
+            background-color: #ffe4e6;
+            color: #be123c;
+        }
+        .btn-ghost {
+            background-color: transparent;
+            color: #475569;
+            border-color: transparent;
+        }
+        .btn-ghost:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        /* Responsive Table & Auto-Wrap Text Rules */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .rab-table {
+            width: 100%;
+            min-width: 720px;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+        .wrap-cell {
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            word-break: break-word !important;
+            line-height: 1.45 !important;
+        }
+        textarea.auto-grow {
+            width: 100%;
+            display: block;
+            overflow: hidden;
+            resize: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            line-height: 1.45;
+            min-height: 2.6rem;
+        }
+
+        /* Print Media Styles: Hides internal modal/cost columns & UI chrome, outputs clean A4 RAB with Kop Surat */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print, header, nav, #toast-container, #custom-modal {
+                display: none !important;
+            }
+            .internal-only {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            #rab-document-sheet, #invoice-document-sheet, #faktur-pajak-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            body.print-invoice-only #view-rab,
+            body.print-invoice-only #view-tax,
+            body.print-invoice-only #view-tools,
+            body.print-invoice-only #faktur-pajak-wrapper {
+                display: none !important;
+            }
+            body.print-faktur-only #view-rab,
+            body.print-faktur-only #view-tax,
+            body.print-faktur-only #view-tools,
+            body.print-faktur-only #invoice-wrapper {
+                display: none !important;
+            }
+            .table-responsive {
+                overflow: visible !important;
+            }
+            .rab-table {
+                min-width: 100% !important;
+                width: 100% !important;
+                table-layout: fixed !important;
+            }
+            .rab-print-text {
+                display: block !important;
+                white-space: pre-wrap !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
+                line-height: 1.45 !important;
+            }
+            textarea.auto-grow {
+                display: none !important;
+            }
+            input, select {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                resize: none !important;
+                appearance: none !important;
+            }
+        }
+            /* ===== KOP RESMI CV. TRI HASTA TUNGGALINDO (dari kit kop-perusahaan) ===== */
+        .kop-official { border-bottom:3px double #0066FF; padding-bottom:10px; }
+        .kop-official-row { display:flex; align-items:stretch; gap:12px; }
+        .kop-official-logo { width:116px; flex-shrink:0; }
+        .kop-official-logo img { width:100%; height:auto; display:block; }
+        .kop-official-text { display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+        .kop-official-name { font-size:17pt; font-weight:800; color:#F23805; letter-spacing:.4px; line-height:1.12; }
+        .kop-official-tag { font-size:9.5pt; font-weight:800; color:#0066FF; letter-spacing:.2px; }
+        .kop-official-addr { font-size:9.5pt; color:#475569; line-height:1.45; }
+        .kop-official-addr b { color:#1B365D; }
+        @media (max-width: 639px) {
+            .kop-official-row { flex-direction:column; align-items:center; text-align:center; }
+            .kop-official-logo { width:88px; }
+            .kop-official-text { align-items:center; }
+            .kop-official-name { font-size:13pt; }
+            .kop-official-tag { font-size:7.5pt; }
+            .kop-official-addr { font-size:8.5pt; }
+            .kop-official-tag, .kop-official-addr { overflow-wrap:anywhere; }
+        }
+        .kop-mini-logo { height:40px; width:auto; display:block; }
+</style>
+</head>
+<body class="bg-slate-100/90 text-slate-800 font-sans antialiased selection:bg-amber-500/20 selection:text-amber-900 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- Custom Modal Container (Replaces alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 bg-industrial-900 text-white flex items-center justify-between">
+                <h3 id="modal-title" class="font-bold text-base">Konfirmasi</h3>
+                <button onclick="closeCustomModal()" class="text-slate-400 hover:text-white transition p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 text-sm text-slate-600 leading-relaxed max-h-[75vh] overflow-y-auto">
+                <!-- Dynamic Content -->
+            </div>
+            <div id="modal-footer" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2.5">
+                <!-- Dynamic Buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="bg-industrial-950 text-white sticky top-0 z-30 shadow-lg border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 pb-2.5 flex items-center justify-between gap-3">
+            <!-- Brand & Corporate Info -->
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 overflow-hidden p-1">
+                    <img src="assets/logo-tri-hasta.png" alt="Logo CV. TRI HASTA TUNGGALINDO" class="w-full h-full object-contain">
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <h1 class="font-extrabold text-xs sm:text-base tracking-tight text-white truncate">CV. TRI HASTA TUNGGALINDO</h1>
+                        <span class="px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+                            KONTRAKTOR MEP & AUTOMATION
+                        </span>
+                    </div>
+                    <p class="text-[10px] sm:text-xs text-slate-400 truncate mt-0.5">Kalkulator Pajak (PPN + PPh), RAB Otomatis, Invoice & Perencanaan Proyek</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-400 shrink-0 bg-industrial-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Auto-Save Lokal</span>
+            </div>
+        </div>
+
+        <!-- Status Bar Navigation Tabs (2x2 Grid on Mobile <640px, Single Horizontal Bar on Tablet/Desktop >=640px) -->
+        <nav aria-label="Menu Utama" class="bg-industrial-900/95 border-t border-slate-800/90">
+            <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-1.5 sm:py-0 sm:flex sm:items-center sm:justify-between gap-2">
+                <div class="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-1 w-full sm:w-auto">
+                    <button type="button" onclick="switchTab('tax')" id="nav-btn-tax" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-bold border border-amber-500/40 sm:border-0 sm:border-b-2 sm:border-amber-500 text-amber-400 bg-amber-500/15 sm:bg-amber-500/5 transition-all">
+                        <i class="fa-solid fa-calculator text-xs shrink-0"></i>
+                        <span class="sm:hidden truncate">Kalkulator Pajak</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Kalkulator PPN + PPh</span>
+                    </button>
+                    <button type="button" onclick="switchTab('rab')" id="nav-btn-rab" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-600 transition-all">
+                        <i class="fa-solid fa-file-invoice-dollar text-xs shrink-0"></i>
+                        <span class="sm:hidden truncate">Pembuat RAB</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Pembuat RAB (Kop CV)</span>
+                    </button>
+                    <button type="button" onclick="switchTab('invoice')" id="nav-btn-invoice" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-600 transition-all">
+                        <i class="fa-solid fa-receipt text-xs shrink-0"></i>
+                        <span class="sm:hidden truncate">Invoice & Faktur</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Invoice & Faktur Pajak</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tools')" id="nav-btn-tools" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-600 transition-all">
+                        <i class="fa-solid fa-briefcase text-xs shrink-0"></i>
+                        <span class="sm:hidden truncate">Nego & Termin</span>
+                        <span class="hidden sm:inline whitespace-nowrap">Negosiasi, Termin & Checklist</span>
+                    </button>
+                </div>
+
+                <!-- Right Live Status Indicator on Desktop -->
+                <div class="hidden lg:flex items-center gap-2 text-[11px] text-emerald-400 font-semibold shrink-0 py-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Data Tersimpan Otomatis</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 overflow-x-hidden">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: KALKULATOR PAJAK 2 ARAH (PPN + PPh)                            -->
+        <!-- ===================================================================== -->
+        <section id="view-tax" class="tab-view space-y-5 sm:space-y-6">
+            
+            <!-- Top Input & Tax Tariff Configuration Card -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-4 sm:space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="min-w-0">
+                        <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Kalkulator Pajak 2 Arah (PPN + PPh)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Hitung otomatis nilai <strong>+ PPN & PPh (Setelah Pajak)</strong> maupun urai mundur <strong>- PPN & PPh (Sebelum Pajak / DPP)</strong> secara bersamaan.</p>
+                    </div>
+                    <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button type="button" onclick="setQuickTaxAmount(20000000)" class="btn btn-sm btn-secondary whitespace-nowrap">Rp 20 Jt</button>
+                        <button type="button" onclick="setQuickTaxAmount(50000000)" class="btn btn-sm btn-secondary whitespace-nowrap">Rp 50 Jt</button>
+                        <button type="button" onclick="setQuickTaxAmount(100000000)" class="btn btn-sm btn-secondary whitespace-nowrap">Rp 100 Jt</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-end">
+                    <!-- Input Nominal Utama -->
+                    <div class="sm:col-span-2 lg:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan Nominal Uang (Rp)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-3 text-slate-400 font-bold text-sm">Rp</span>
+                            <input type="text" id="tax-input-display" value="20.000.000" oninput="handleTaxInputFormat(this)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:ring-0 font-mono text-base sm:text-lg font-extrabold text-slate-900 bg-slate-50/50">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Tarif PPN -->
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarif PPN Berlaku</label>
+                        <div class="flex gap-2">
+                            <select id="tax-ppn-select" onchange="toggleCustomTaxRate('ppn'); calculateTwoWayTax();" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 h-[42px]">
+                                <option value="11" selected>PPN 11% (Umum)</option>
+                                <option value="12">PPN 12% (Barang Mewah)</option>
+                                <option value="0">Bebas PPN (0%)</option>
+                                <option value="custom">Custom (%)</option>
+                            </select>
+                            <input type="number" id="tax-ppn-custom" value="11" step="0.1" min="0" max="100" oninput="calculateTwoWayTax()" class="hidden w-20 px-2.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono font-bold text-center h-[42px]">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Tarif PPh -->
+                    <div class="lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis & Tarif PPh</label>
+                        <div class="flex gap-2">
+                            <select id="tax-pph-select" onchange="toggleCustomTaxRate('pph'); calculateTwoWayTax();" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 h-[42px]">
+                                <option value="2" selected>PPh 23 Jasa / Instalasi (2%)</option>
+                                <option value="1.5">PPh 22 Pengadaan Barang (1,5%)</option>
+                                <option value="1.75">PPh 4(2) Konstruksi Kecil (1,75%)</option>
+                                <option value="2.65">PPh 4(2) Konstruksi Menengah (2,65%)</option>
+                                <option value="0.5">PPh Final UMKM PP 55 (0,5%)</option>
+                                <option value="0">Tanpa PPh (0%)</option>
+                                <option value="custom">Custom (%)</option>
+                            </select>
+                            <input type="number" id="tax-pph-custom" value="2" step="0.05" min="0" max="100" oninput="calculateTwoWayTax()" class="hidden w-20 px-2.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono font-bold text-center h-[42px]">
+                        </div>
+                    </div>
+
+                    <!-- Perlakuan PPh (Potong vs Ditanggung/Gross-Up) -->
+                    <div class="sm:col-span-2 lg:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Perlakuan PPh</label>
+                        <select id="tax-pph-mode" onchange="calculateTwoWayTax()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 h-[42px]">
+                            <option value="deduct" selected>Dipotong Klien (-PPh)</option>
+                            <option value="grossup">Ditanggung / Gross-Up (+PPh)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual Comparison Result Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                
+                <!-- MODE 1: INPUT SEBAGAI HARGA DASAR / DPP (+ PPN & PPh) -->
+                <div class="bg-white rounded-2xl border-2 border-blue-600/20 shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-blue-900 to-slate-900 text-white flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="px-2 py-0.5 rounded bg-blue-500/30 text-blue-200 text-[10px] font-bold uppercase tracking-wider inline-block">Skenario 1: Harga Dasar &rarr; Akhir</span>
+                                <h3 class="font-bold text-sm sm:text-base mt-1">Nilai + PPN & PPh (Setelah Pajak)</h3>
+                            </div>
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-blue-300 shrink-0">
+                                <i class="fa-solid fa-arrow-trend-up text-base sm:text-lg"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-6 space-y-2.5 sm:space-y-3 text-xs sm:text-sm">
+                            <p class="text-xs text-slate-500 pb-2 border-b border-slate-100 leading-relaxed">
+                                Jika <strong class="text-slate-800 input-nominal-mirror">Rp 20.000.000</strong> adalah <strong>Harga Dasar (DPP)</strong> sebelum pajak:
+                            </p>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span class="text-slate-600">Dasar Pengenaan Pajak (DPP):</span>
+                                <span id="m1-dpp" class="font-mono font-bold text-slate-900 shrink-0">Rp 20.000.000</span>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span class="text-slate-600">Ditambah PPN (<span class="lbl-ppn-rate">11%</span>):</span>
+                                <span id="m1-ppn" class="font-mono font-bold text-blue-600 shrink-0">+ Rp 2.200.000</span>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-2 py-2 bg-slate-50 px-3 rounded-xl border border-slate-200/80">
+                                <span class="font-semibold text-slate-700">Nilai Tagihan Invoice (DPP + PPN):</span>
+                                <span id="m1-invoice" class="font-mono font-extrabold text-slate-900 shrink-0">Rp 22.200.000</span>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span id="m1-pph-label" class="text-slate-600">Dipotong PPh (<span class="lbl-pph-rate">2%</span> x DPP):</span>
+                                <span id="m1-pph" class="font-mono font-bold text-rose-600 shrink-0">- Rp 400.000</span>
+                            </div>
+
+                            <div class="pt-3 border-t-2 border-slate-200 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5">
+                                <div>
+                                    <span id="m1-final-title" class="font-extrabold text-slate-900 block">Total Nilai Setelah Pajak:</span>
+                                    <span id="m1-final-sub" class="text-[11px] text-slate-500">DPP + PPN - PPh (Uang masuk rekening CV)</span>
+                                </div>
+                                <span id="m1-final" class="font-mono text-xl sm:text-2xl font-extrabold text-blue-700 self-end sm:self-auto">Rp 21.800.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2">
+                        <button type="button" onclick="copyTaxSummary('mode1')" class="btn btn-sm btn-secondary whitespace-nowrap">
+                            <i class="fa-regular fa-copy"></i> Salin Rincian
+                        </button>
+                        <button type="button" onclick="saveTaxHistory('Mode +Pajak (Dari DPP)')" class="btn btn-sm btn-primary whitespace-nowrap">
+                            <i class="fa-solid fa-bookmark"></i> Simpan Riwayat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODE 2: INPUT SEBAGAI NILAI KONTRAK / TOTAL AKHIR (- PPN & PPh) -->
+                <div class="bg-white rounded-2xl border-2 border-emerald-600/20 shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-emerald-900 to-slate-900 text-white flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 text-[10px] font-bold uppercase tracking-wider inline-block">Skenario 2: Kontrak &rarr; Urai Mundur</span>
+                                <h3 class="font-bold text-sm sm:text-base mt-1">Nilai - PPN & PPh (Sebelum Pajak / DPP)</h3>
+                            </div>
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300 shrink-0">
+                                <i class="fa-solid fa-arrow-trend-down text-base sm:text-lg"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-6 space-y-2.5 sm:space-y-3 text-xs sm:text-sm">
+                            <p class="text-xs text-slate-500 pb-2 border-b border-slate-100 leading-relaxed">
+                                Jika <strong class="text-slate-800 input-nominal-mirror">Rp 20.000.000</strong> sudah <strong>Termasuk Pajak (Nilai Kontrak/Pagu)</strong>:
+                            </p>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span class="text-slate-600">Nilai Kontrak / Total Akhir:</span>
+                                <span id="m2-gross" class="font-mono font-bold text-slate-900 shrink-0">Rp 20.000.000</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 py-2 bg-emerald-50/70 px-3 rounded-xl border border-emerald-200">
+                                <div>
+                                    <span class="font-extrabold text-emerald-950 block">Nilai Sebelum Pajak (DPP Murni):</span>
+                                    <span class="text-[11px] text-emerald-700">Nilai dasar barang/jasa murni sebelum PPN</span>
+                                </div>
+                                <span id="m2-dpp" class="font-mono text-lg sm:text-xl font-extrabold text-emerald-700 self-end sm:self-auto">Rp 18.018.018</span>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span class="text-slate-600">Unsur PPN di dalamnya (<span class="lbl-ppn-rate">11%</span>):</span>
+                                <span id="m2-ppn" class="font-mono font-bold text-blue-600 shrink-0">Rp 1.981.982</span>
+                            </div>
+
+                            <div class="flex justify-between items-center gap-2 py-1">
+                                <span class="text-slate-600">Potongan PPh (<span class="lbl-pph-rate">2%</span> x DPP Murni):</span>
+                                <span id="m2-pph" class="font-mono font-bold text-rose-600 shrink-0">- Rp 360.360</span>
+                            </div>
+
+                            <div class="pt-3 border-t-2 border-slate-200 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5">
+                                <div>
+                                    <span class="font-extrabold text-slate-900 block">Estimasi Uang Bersih Diterima CV:</span>
+                                    <span class="text-[11px] text-slate-500">DPP Murni dikurangi potongan PPh (PPN disetor)</span>
+                                </div>
+                                <span id="m2-net" class="font-mono text-lg sm:text-xl font-extrabold text-slate-900 self-end sm:self-auto">Rp 17.657.658</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2">
+                        <button type="button" onclick="copyTaxSummary('mode2')" class="btn btn-sm btn-secondary whitespace-nowrap">
+                            <i class="fa-regular fa-copy"></i> Salin Rincian
+                        </button>
+                        <button type="button" onclick="saveTaxHistory('Mode -Pajak (Urai Kontrak)')" class="btn btn-sm btn-success whitespace-nowrap">
+                            <i class="fa-solid fa-bookmark"></i> Simpan Riwayat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Perhitungan Pajak -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-800 text-xs sm:text-sm"><i class="fa-solid fa-clock-rotate-left text-amber-500 mr-1.5"></i>Riwayat Perhitungan Pajak Tersimpan</h3>
+                    <button type="button" onclick="clearTaxHistory()" class="btn btn-xs btn-danger shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-trash-can"></i> Hapus Riwayat
+                    </button>
+                </div>
+
+                <!-- Mobile Card View (Tampil di layar kecil < 768px agar tidak terpotong) -->
+                <div id="tax-history-mobile" class="md:hidden divide-y divide-slate-100">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Desktop & Tablet Table View (Tampil >= 768px dengan scroll horizontal aman) -->
+                <div class="hidden md:block table-responsive">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100/70 text-slate-600 uppercase border-b border-slate-200">
+                                <th class="py-3 px-4 font-bold">Waktu & Mode</th>
+                                <th class="py-3 px-4 font-bold text-right">Nominal Input</th>
+                                <th class="py-3 px-4 font-bold text-right">DPP</th>
+                                <th class="py-3 px-4 font-bold text-right">PPN</th>
+                                <th class="py-3 px-4 font-bold text-right">PPh</th>
+                                <th class="py-3 px-4 font-bold text-right">Hasil Bersih</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tax-history-tbody" class="divide-y divide-slate-100">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: PEMBUAT RAB DENGAN KOP PERUSAHAAN CV. TRI HASTA TUNGGALINDO    -->
+        <!-- ===================================================================== -->
+        <section id="view-rab" class="tab-view hidden space-y-5 sm:space-y-6">
+
+            <!-- Toolbar & Formula Settings (Hidden on Print) -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Rencana Anggaran Biaya (RAB)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Input <strong>Harga Satuan Awal (Modal + Ongkir)</strong> &rarr; Otomatis menjadi <strong>Harga Satuan RAB (+40% Margin + PPN + PPh)</strong>.</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button type="button" onclick="addNewRabRow()" class="btn btn-sm btn-amber whitespace-nowrap">
+                            <i class="fa-solid fa-plus"></i> Tambah Baris Item
+                        </button>
+                        <button type="button" onclick="openMepPresetModal()" class="btn btn-sm btn-secondary whitespace-nowrap">
+                            <i class="fa-solid fa-bolt text-amber-600"></i> Template Item MEP
+                        </button>
+                        <button type="button" onclick="exportRabToCsv()" class="btn btn-sm btn-success whitespace-nowrap">
+                            <i class="fa-solid fa-file-csv"></i> Ekspor Excel (CSV)
+                        </button>
+                        <button type="button" onclick="window.print()" class="btn btn-sm btn-primary whitespace-nowrap">
+                            <i class="fa-solid fa-print"></i> Cetak RAB / PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Parameter Markup & Pajak Global RAB -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Persentase Margin / Keuntungan (%)</label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="rab-margin-pct" value="40" min="0" max="500" step="1" oninput="updateRabGlobalSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-extrabold text-sm text-amber-700 bg-white">
+                            <span class="text-xs font-bold text-slate-500">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Komponen PPN pada Harga RAB (%)</label>
+                        <select id="rab-ppn-pct" onchange="updateRabGlobalSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="11" selected>PPN 11%</option>
+                            <option value="12">PPN 12%</option>
+                            <option value="0">Tanpa PPN (0%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Komponen PPh pada Harga RAB (%)</label>
+                        <select id="rab-pph-pct" onchange="updateRabGlobalSettings()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="2" selected>PPh 23 Jasa (2%)</option>
+                            <option value="1.5">PPh 22 Barang (1,5%)</option>
+                            <option value="1.75">PPh 4(2) Konstruksi (1,75%)</option>
+                            <option value="0.5">PPh Final UMKM (0,5%)</option>
+                            <option value="0">Tanpa PPh (0%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tampilan Kolom Modal (Internal)</label>
+                        <button type="button" id="toggle-modal-col-btn" onclick="toggleInternalModalColumn()" class="btn btn-sm w-full border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100 whitespace-nowrap">
+                            <i class="fa-solid fa-eye"></i> Kolom Modal: TAMPIL
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internal Profitability Summary Bar (Hidden on Print) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold uppercase text-slate-500">Total Modal Awal (Beli + Ongkir)</span>
+                    <div id="rab-stat-modal" class="font-mono text-lg sm:text-xl font-extrabold text-slate-800 mt-1">Rp 0</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold uppercase text-emerald-600">Total Margin Keuntungan (<span id="rab-stat-margin-lbl">40%</span>)</span>
+                    <div id="rab-stat-profit" class="font-mono text-lg sm:text-xl font-extrabold text-emerald-600 mt-1">Rp 0</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold uppercase text-blue-600">Total Komponen Pajak (PPN + PPh)</span>
+                    <div id="rab-stat-tax" class="font-mono text-lg sm:text-xl font-extrabold text-blue-600 mt-1">Rp 0</div>
+                </div>
+                <div class="bg-industrial-900 p-4 rounded-2xl text-white shadow-md">
+                    <span class="text-[11px] font-bold uppercase text-amber-400">Grand Total Penawaran RAB</span>
+                    <div id="rab-stat-grand" class="font-mono text-lg sm:text-xl font-extrabold text-white mt-1">Rp 0</div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- OFFICIAL RAB DOCUMENT SHEET WITH CORPORATE LETTERHEAD (KOP)     -->
+            <!-- =============================================================== -->
+            <div id="rab-document-sheet" class="bg-white rounded-2xl border border-slate-300 shadow-md p-4 sm:p-8 lg:p-10 space-y-5 sm:space-y-6">
+                
+                <!-- KOP SURAT RESMI CV. TRI HASTA TUNGGALINDO -->
+                <div class="kop-official mb-2">
+                    <div class="kop-official-row">
+                        <div class="kop-official-logo"><img src="assets/logo-tri-hasta.png" alt="Logo CV. TRI HASTA TUNGGALINDO"></div>
+                        <div class="kop-official-text">
+                            <div class="kop-official-name">CV. TRI HASTA TUNGGALINDO</div>
+                            <div class="kop-official-tag">KONTRAKTOR MEP, PERDAGANGAN UMUM, INSTALATIR LISTRIK &amp; AUTOMATION</div>
+                            <div class="kop-official-addr">Jl. Danau Toba No. 29, Desa Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214</div>
+                            <div class="kop-official-addr">Telp/WA <b>0812-3645-4525</b> / <b>+62 818-0558-0462</b> &nbsp;•&nbsp; Email <b>cv.trihastatunggalindo@gmail.com</b> • trihastatunggalindo@yahoo.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Dokumen & Metadata Proyek -->
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <h3 class="text-sm sm:text-lg font-extrabold uppercase underline tracking-wide text-slate-900">RENCANA ANGGARAN BIAYA (RAB)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-xs bg-slate-50/80 p-3.5 sm:p-4 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Nama Pekerjaan :</span>
+                                <input type="text" id="rab-meta-proyek" value="Pengadaan & Instalasi Sistem CCTV dan Panel SDP" onchange="saveRabMeta()" class="flex-1 min-w-0 font-bold text-slate-900 border-b border-slate-300 focus:border-amber-500 px-1 py-0.5 bg-transparent">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Instansi / Klien :</span>
+                                <input type="text" id="rab-meta-klien" value="Dinas Pendidikan Kepemudaan dan Olahraga" onchange="saveRabMeta()" class="flex-1 min-w-0 font-semibold text-slate-800 border-b border-slate-300 focus:border-amber-500 px-1 py-0.5 bg-transparent">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Lokasi Proyek :</span>
+                                <input type="text" id="rab-meta-lokasi" value="Kabupaten Jembrana, Bali" onchange="saveRabMeta()" class="flex-1 min-w-0 text-slate-800 border-b border-slate-300 focus:border-amber-500 px-1 py-0.5 bg-transparent">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Nomor RAB :</span>
+                                <input type="text" id="rab-meta-nomor" value="014/RAB-THT/XII/2026" onchange="saveRabMeta()" class="flex-1 min-w-0 font-mono font-bold text-slate-900 border-b border-slate-300 focus:border-amber-500 px-1 py-0.5 bg-transparent">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Tanggal :</span>
+                                <input type="text" id="rab-meta-tanggal" value="15 Desember 2026" onchange="saveRabMeta()" class="flex-1 min-w-0 text-slate-800 border-b border-slate-300 focus:border-amber-500 px-1 py-0.5 bg-transparent">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="sm:w-28 font-bold text-slate-600 shrink-0">Keterangan Harga :</span>
+                                <span class="font-semibold text-emerald-700">Sudah Termasuk PPN & PPh (All-In)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Item RAB -->
+                <div class="table-responsive rounded-lg border border-slate-300">
+                    <table class="rab-table text-left text-xs">
+                        <colgroup>
+                            <col style="width: 44px;">
+                            <col style="width: auto;">
+                            <col style="width: 68px;">
+                            <col style="width: 78px;">
+                            <col class="internal-only" style="width: 145px;">
+                            <col style="width: 145px;">
+                            <col style="width: 155px;">
+                            <col class="no-print" style="width: 58px;">
+                        </colgroup>
+                        <thead>
+                            <tr class="bg-slate-900 text-white uppercase tracking-wider">
+                                <th class="border border-slate-600 py-3 px-2 text-center">No</th>
+                                <th class="border border-slate-600 py-3 px-3 wrap-cell">Uraian Barang / Pekerjaan</th>
+                                <th class="border border-slate-600 py-3 px-2 text-center">Vol</th>
+                                <th class="border border-slate-600 py-3 px-2 text-center">Satuan</th>
+                                <th class="internal-only border border-slate-600 py-3 px-2.5 text-right bg-amber-900/60 text-amber-200 wrap-cell">
+                                    Harga Satuan Awal<br><span class="text-[9px] font-normal lowercase">(edit modal + ongkir)</span>
+                                </th>
+                                <th class="border border-slate-600 py-3 px-2.5 text-right wrap-cell">
+                                    Harga Satuan RAB<br><span class="text-[9px] font-normal text-slate-300">(Sudah Termasuk PPN & PPh)</span>
+                                </th>
+                                <th class="border border-slate-600 py-3 px-2.5 text-right wrap-cell">Jumlah Harga (Rp)</th>
+                                <th class="no-print border border-slate-600 py-3 px-1.5 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rab-tbody" class="divide-y divide-slate-300">
+                            <!-- Populated by JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-100 font-extrabold text-slate-900 text-xs sm:text-sm">
+                                <td colspan="4" id="rab-tfoot-colspan" class="border border-slate-400 py-3.5 px-3 text-right uppercase wrap-cell">
+                                    TOTAL ANGGARAN BIAYA (SUDAH TERMASUK PPN & PPh)
+                                </td>
+                                <td class="internal-only border border-slate-400 py-3.5 px-2.5 text-right font-mono text-xs text-amber-800 bg-amber-50 wrap-cell" id="rab-tfoot-modal">
+                                    Rp 0
+                                </td>
+                                <td class="border border-slate-400 py-3.5 px-2.5 text-right text-slate-400">-</td>
+                                <td class="border border-slate-400 py-3.5 px-2.5 text-right font-mono text-sm sm:text-base text-slate-950 wrap-cell" id="rab-tfoot-total">
+                                    Rp 0
+                                </td>
+                                <td class="no-print border border-slate-400"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Terbilang & Tanda Tangan Direktur -->
+                <div class="pt-2 space-y-6">
+                    <div class="p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs wrap-cell">
+                        <span class="font-bold text-slate-600">Terbilang: </span>
+                        <span id="rab-terbilang" class="font-extrabold italic text-slate-900 capitalize">Nol Rupiah</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-8 pt-4 text-xs">
+                        <div class="space-y-1 text-slate-600 max-w-md">
+                            <p class="font-bold text-slate-800">Catatan Penawaran:</p>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li>Harga satuan sudah termasuk biaya pengiriman ke lokasi dan komponen pajak sesuai ketentuan yang berlaku.</li>
+                                <li>Masa berlaku penawaran RAB ini adalah 30 (tiga puluh) hari kalender sejak tanggal diterbitkan.</li>
+                            </ul>
+                        </div>
+
+                        <div class="text-center min-w-[220px] self-center sm:self-end">
+                            <p class="text-slate-700">Negara, <span id="rab-sign-date">15 Desember 2026</span></p>
+                            <p class="font-extrabold text-slate-900 mt-0.5">CV. TRI HASTA TUNGGALINDO</p>
+                            <div class="h-16 sm:h-20"></div>
+                            <input type="text" id="rab-meta-direktur" value="Direktur Utama" onchange="saveRabMeta()" class="text-center font-extrabold underline text-slate-900 w-full bg-transparent">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2B: PEMBUAT INVOICE PENAGIHAN & FAKTUR PAJAK (E-FAKTUR)           -->
+        <!-- ===================================================================== -->
+        <section id="view-invoice" class="tab-view hidden space-y-5 sm:space-y-6">
+
+            <!-- Control Bar Invoice & Faktur Pajak -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Invoice Komersial & Faktur Pajak (e-Faktur)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Terbitkan Invoice tagihan resmi dan ringkasan Faktur Pajak Keluaran secara otomatis atau tarik item langsung dari RAB.</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button type="button" onclick="pullRabItemsToInvoice()" class="btn btn-sm btn-secondary whitespace-nowrap">
+                            <i class="fa-solid fa-rotate text-blue-600"></i> Tarik Item dari RAB
+                        </button>
+                        <button type="button" onclick="addInvoiceItemRow()" class="btn btn-sm btn-amber whitespace-nowrap">
+                            <i class="fa-solid fa-plus"></i> Tambah Baris Item
+                        </button>
+                        <button type="button" onclick="printSpecificDoc('print-invoice-only')" class="btn btn-sm btn-primary whitespace-nowrap">
+                            <i class="fa-solid fa-print"></i> Cetak Invoice
+                        </button>
+                        <button type="button" onclick="printSpecificDoc('print-faktur-only')" class="btn btn-sm btn-success whitespace-nowrap">
+                            <i class="fa-solid fa-file-invoice"></i> Cetak Faktur Pajak
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Pajak & Rekening Pembayaran -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Kode Transaksi Faktur Pajak</label>
+                        <select id="inv-kode-faktur" onchange="saveAndRenderInvoice()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="010" selected>010 - Penyerahan PPN Dipungut PKP (Swasta/Umum)</option>
+                            <option value="020">020 - Penyerahan ke Bendaharawan Pemerintah (PPN Dipungut Pemungut)</option>
+                            <option value="030">030 - Penyerahan ke BUMN / Pemungut Selain Bendahara</option>
+                            <option value="040">040 - DPP Nilai Lain</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tarif PPN Faktur Pajak (%)</label>
+                        <select id="inv-ppn-rate" onchange="saveAndRenderInvoice()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="11" selected>PPN 11%</option>
+                            <option value="12">PPN 12%</option>
+                            <option value="0">Bebas PPN (0%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Potongan PPh di Invoice (Opsional)</label>
+                        <select id="inv-pph-rate" onchange="saveAndRenderInvoice()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="0" selected>Tidak Ditampilkan di Invoice (0%)</option>
+                            <option value="2">Potong PPh 23 Jasa (2%)</option>
+                            <option value="1.5">Potong PPh 22 Barang (1,5%)</option>
+                            <option value="1.75">Potong PPh 4(2) Konstruksi (1,75%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Mode Input Harga Satuan Item</label>
+                        <select id="inv-price-mode" onchange="saveAndRenderInvoice()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
+                            <option value="dpp" selected>Harga Dasar (DPP Belum PPN)</option>
+                            <option value="inclusive">Harga Sudah Termasuk PPN</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-Side on XL Desktop, Stacked on Mobile/Tablet -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+                <!-- DOKUMEN 1: INVOICE PENAGIHAN RESMI (7 cols on XL) -->
+                <div id="invoice-wrapper" class="xl:col-span-7">
+                    <div id="invoice-document-sheet" class="bg-white rounded-2xl border border-slate-300 shadow-md p-4 sm:p-7 lg:p-8 space-y-5">
+                        <!-- KOP SURAT INVOICE -->
+                        <div class="kop-official">
+                            <div class="kop-official-row">
+                                <div class="kop-official-logo"><img src="assets/logo-tri-hasta.png" alt="Logo CV. TRI HASTA TUNGGALINDO"></div>
+                                <div class="kop-official-text flex-1">
+                                    <div class="kop-official-name">CV. TRI HASTA TUNGGALINDO</div>
+                                    <div class="kop-official-tag">KONTRAKTOR MEP, PERDAGANGAN UMUM, INSTALATIR LISTRIK &amp; AUTOMATION</div>
+                                    <div class="kop-official-addr">Jl. Danau Toba No. 29, Desa Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214 &nbsp;•&nbsp; Telp/WA <b>0812-3645-4525</b></div>
+                                </div>
+                                <div class="text-center sm:text-right shrink-0 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200 self-start">
+                                    <span class="px-3 py-1 rounded-lg bg-slate-900 text-amber-400 font-extrabold text-xs sm:text-sm tracking-widest uppercase inline-block">INVOICE</span>
+                                    <p class="text-xs font-mono font-bold text-slate-800 mt-2">No: <input type="text" id="inv-no" value="028/INV-THT/XII/2026" onchange="saveAndRenderInvoice()" class="font-mono font-bold text-slate-900 border-b border-slate-300 w-40 sm:w-44 text-center sm:text-right bg-transparent"></p>
+                                    <p class="text-xs text-slate-600 mt-1">Tgl: <input type="text" id="inv-tgl" value="15 Desember 2026" onchange="saveAndRenderInvoice()" class="text-slate-800 border-b border-slate-300 w-36 text-center sm:text-right bg-transparent"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Identitas Penerima Tagihan & Referensi SPK -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs bg-slate-50/80 p-3.5 sm:p-4 rounded-xl border border-slate-200">
+                            <div class="space-y-1.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Ditagihkan Kepada (Klien / Bendahara):</span>
+                                <input type="text" id="inv-klien-nama" value="Dinas Pendidikan Kepemudaan dan Olahraga" onchange="saveAndRenderInvoice()" class="w-full font-extrabold text-sm text-slate-900 border-b border-slate-300 bg-transparent py-0.5">
+                                <input type="text" id="inv-klien-alamat" value="Jl. Surapati No. 1, Negara, Kabupaten Jembrana, Bali" onchange="saveAndRenderInvoice()" class="w-full text-slate-700 border-b border-slate-300 bg-transparent py-0.5">
+                                <div class="flex items-center gap-2 pt-0.5">
+                                    <span class="font-bold text-slate-600 shrink-0">NPWP Klien:</span>
+                                    <input type="text" id="inv-klien-npwp" value="00.145.892.4-908.000" onchange="saveAndRenderInvoice()" class="flex-1 min-w-0 font-mono font-semibold text-slate-800 border-b border-slate-300 bg-transparent">
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Referensi Kontrak & Pembayaran:</span>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
+                                    <span class="sm:w-28 font-bold text-slate-600 shrink-0">No. SP / Kontrak :</span>
+                                    <input type="text" id="inv-ref-spk" value="SP-042/PPK-DISDIK/V6/XII/2026" onchange="saveAndRenderInvoice()" class="flex-1 min-w-0 font-mono font-semibold text-slate-900 border-b border-slate-300 bg-transparent">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
+                                    <span class="sm:w-28 font-bold text-slate-600 shrink-0">Jatuh Tempo :</span>
+                                    <input type="text" id="inv-due-date" value="30 Desember 2026" onchange="saveAndRenderInvoice()" class="flex-1 min-w-0 text-slate-800 border-b border-slate-300 bg-transparent">
+                                </div>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2">
+                                    <span class="sm:w-28 font-bold text-slate-600 shrink-0">Rekening Transfer :</span>
+                                    <input type="text" id="inv-rekening" value="" placeholder="Bank ... - No. ... a.n. CV. TRI HASTA TUNGGALINDO" onchange="saveAndRenderInvoice()" class="flex-1 min-w-0 font-semibold text-blue-900 border-b border-slate-300 bg-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Rincian Invoice -->
+                        <div class="table-responsive rounded-lg border border-slate-300">
+                            <table class="rab-table text-left text-xs">
+                                <colgroup>
+                                    <col style="width: 40px;">
+                                    <col style="width: auto;">
+                                    <col style="width: 62px;">
+                                    <col style="width: 72px;">
+                                    <col style="width: 140px;">
+                                    <col style="width: 150px;">
+                                    <col class="no-print" style="width: 52px;">
+                                </colgroup>
+                                <thead>
+                                    <tr class="bg-slate-900 text-white uppercase tracking-wider">
+                                        <th class="border border-slate-600 py-3 px-2 text-center">No</th>
+                                        <th class="border border-slate-600 py-3 px-3 wrap-cell">Deskripsi Barang / Jasa</th>
+                                        <th class="border border-slate-600 py-3 px-2 text-center">Vol</th>
+                                        <th class="border border-slate-600 py-3 px-2 text-center">Satuan</th>
+                                        <th class="border border-slate-600 py-3 px-2.5 text-right wrap-cell">Harga Satuan (DPP)</th>
+                                        <th class="border border-slate-600 py-3 px-2.5 text-right wrap-cell">Jumlah DPP (Rp)</th>
+                                        <th class="no-print border border-slate-600 py-3 px-1.5 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoice-tbody" class="divide-y divide-slate-300">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                                <tfoot class="text-xs">
+                                    <tr class="bg-slate-50 font-bold">
+                                        <td colspan="5" class="border border-slate-400 py-2.5 px-3 text-right">Subtotal Dasar Pengenaan Pajak (DPP)</td>
+                                        <td id="inv-tfoot-dpp" class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-extrabold text-slate-900">Rp 0</td>
+                                        <td class="no-print border border-slate-400"></td>
+                                    </tr>
+                                    <tr class="bg-slate-50 font-bold text-blue-800">
+                                        <td colspan="5" class="border border-slate-400 py-2.5 px-3 text-right">PPN (<span id="inv-lbl-ppn">11%</span>)</td>
+                                        <td id="inv-tfoot-ppn" class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-bold">Rp 0</td>
+                                        <td class="no-print border border-slate-400"></td>
+                                    </tr>
+                                    <tr id="inv-row-pph" class="hidden bg-rose-50/70 font-bold text-rose-700">
+                                        <td colspan="5" class="border border-slate-400 py-2.5 px-3 text-right">Potongan PPh (<span id="inv-lbl-pph">2%</span> x DPP)</td>
+                                        <td id="inv-tfoot-pph" class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-bold">- Rp 0</td>
+                                        <td class="no-print border border-slate-400"></td>
+                                    </tr>
+                                    <tr class="bg-slate-900 text-white font-extrabold text-sm">
+                                        <td colspan="5" class="border border-slate-600 py-3 px-3 text-right uppercase">TOTAL TAGIHAN INVOICE</td>
+                                        <td id="inv-tfoot-grand" class="border border-slate-600 py-3 px-2.5 text-right font-mono text-amber-400">Rp 0</td>
+                                        <td class="no-print border border-slate-600"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-300 rounded-lg text-xs wrap-cell">
+                            <span class="font-bold text-slate-600">Terbilang: </span>
+                            <span id="inv-terbilang" class="font-extrabold italic text-slate-900 capitalize">Nol Rupiah</span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pt-2 text-xs">
+                            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 max-w-md space-y-1 text-slate-700">
+                                <p class="font-bold text-amber-900">Instruksi Pembayaran:</p>
+                                <p>Mohon mencantumkan Nomor Invoice pada berita transfer dan mengirimkan bukti potong PPh (jika dipotong) ke email resmi perusahaan.</p>
+                            </div>
+                            <div class="text-center min-w-[200px] self-center sm:self-end">
+                                <p class="text-slate-700">Negara, <span id="inv-sign-tgl">15 Desember 2026</span></p>
+                                <p class="font-extrabold text-slate-900 mt-0.5">CV. TRI HASTA TUNGGALINDO</p>
+                                <div class="h-16"></div>
+                                <p class="font-extrabold underline text-slate-900">Direktur Utama</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOKUMEN 2: DRAFT FAKTUR PAJAK KELUARAN (5 cols on XL) -->
+                <div id="faktur-pajak-wrapper" class="xl:col-span-5">
+                    <div id="faktur-pajak-sheet" class="bg-white rounded-2xl border-2 border-slate-800 shadow-md p-4 sm:p-6 space-y-4 font-mono text-xs text-slate-900">
+                        <div class="text-center border-b-2 border-slate-900 pb-3">
+                            <h3 class="font-extrabold text-sm sm:text-base tracking-wide uppercase">FAKTUR PAJAK</h3>
+                            <p class="text-[11px] text-slate-600 mt-0.5">(Draft Siap Input e-Faktur / Coretax DJP)</p>
+                        </div>
+
+                        <div class="border border-slate-800 p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50">
+                            <div class="min-w-0">
+                                <span class="font-bold block sm:inline">Kode & NSFP: </span>
+                                <input type="text" id="fp-nsfp" value="010.004-26.48291088" onchange="saveAndRenderInvoice()" class="font-extrabold text-slate-950 border-b border-slate-400 bg-transparent w-full sm:w-44">
+                            </div>
+                            <span id="fp-kode-badge" class="px-2 py-0.5 bg-slate-900 text-white text-[10px] font-bold self-start shrink-0">KODE 010</span>
+                        </div>
+
+                        <!-- Pengusaha Kena Pajak -->
+                        <div class="border border-slate-800 p-3 space-y-1 text-[11px] sm:text-xs">
+                            <p class="font-bold underline uppercase text-[10px] sm:text-[11px]">Pengusaha Kena Pajak (Penjual BKP / Pemberi JKP):</p>
+                            <p>Nama : <strong>CV. TRI HASTA TUNGGALINDO</strong></p>
+                            <p class="wrap-cell">Alamat : Jl. Danau Toba No. 29, Desa Lelateng, Kec. Negara, Kab. Jembrana, Bali 82214</p>
+                            <p>NPWP : <input type="text" id="fp-penjual-npwp-input" value="" placeholder="Isi NPWP CV. TRI HASTA TUNGGALINDO" onchange="syncSellerNpwp(this.value)" class="font-sans font-bold text-slate-900 border-b border-slate-400 bg-transparent w-48"></p><p class="hidden">NPWP : <strong id="fp-penjual-npwp"></strong></p>
+                        </div>
+
+                        <!-- Pembeli BKP / Penerima JKP -->
+                        <div class="border border-slate-800 p-3 space-y-1 text-[11px] sm:text-xs">
+                            <p class="font-bold underline uppercase text-[10px] sm:text-[11px]">Pembeli BKP / Penerima JKP:</p>
+                            <p class="wrap-cell">Nama : <strong id="fp-pembeli-nama">Dinas Pendidikan Kepemudaan dan Olahraga</strong></p>
+                            <p class="wrap-cell">Alamat : <span id="fp-pembeli-alamat">Jl. Surapati No. 1, Negara, Kabupaten Jembrana, Bali</span></p>
+                            <p>NPWP : <strong id="fp-pembeli-npwp">00.145.892.4-908.000</strong></p>
+                        </div>
+
+                        <!-- Tabel Objek Faktur Pajak -->
+                        <div class="table-responsive">
+                            <table class="w-full min-w-[420px] border-collapse border border-slate-800 text-[11px] sm:text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100">
+                                        <th class="border border-slate-800 p-2 text-center w-10">No.</th>
+                                        <th class="border border-slate-800 p-2 text-left">Nama BKP / JKP</th>
+                                        <th class="border border-slate-800 p-2 text-right w-36">Harga Jual (Rp)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fp-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="2" class="border border-slate-800 p-2 font-bold">Harga Jual / Penggantian</td>
+                                        <td id="fp-total-jual" class="border border-slate-800 p-2 text-right font-bold whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" class="border border-slate-800 p-2">Dikurangi Potongan Harga</td>
+                                        <td class="border border-slate-800 p-2 text-right whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" class="border border-slate-800 p-2">Dikurangi Uang Muka</td>
+                                        <td class="border border-slate-800 p-2 text-right whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                    <tr class="bg-slate-50 font-bold">
+                                        <td colspan="2" class="border border-slate-800 p-2">Dasar Pengenaan Pajak (DPP)</td>
+                                        <td id="fp-dpp" class="border border-slate-800 p-2 text-right font-extrabold whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                    <tr class="bg-slate-100 font-extrabold">
+                                        <td colspan="2" class="border border-slate-800 p-2">Total PPN (<span id="fp-ppn-pct">11%</span> x DPP)</td>
+                                        <td id="fp-ppn" class="border border-slate-800 p-2 text-right text-blue-900 whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" class="border border-slate-800 p-2">Total PPnBM</td>
+                                        <td class="border border-slate-800 p-2 text-right whitespace-nowrap">Rp 0</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pt-2 text-[10px] sm:text-[11px]">
+                            <div class="text-slate-600">
+                                <p>Faktur Pajak ini telah ditandatangani secara elektronik (e-Faktur / Coretax DJP).</p>
+                            </div>
+                            <div class="text-center sm:text-right min-w-[160px] self-center sm:self-end shrink-0">
+                                <p>Jembrana, <span id="fp-tgl">15 Desember 2026</span></p>
+                                <div class="h-10"></div>
+                                <p class="font-bold uppercase">DIREKTUR UTAMA</p>
+                                <p class="text-[10px] text-slate-500">CV. TRI HASTA TUNGGALINDO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: FITUR PERENCANAAN & PENGADAAN (NEGOSIASI, TERMIN & CHECKLIST)  -->
+        <!-- ===================================================================== -->
+        <section id="view-tools" class="tab-view hidden space-y-5 sm:space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                
+                <!-- FITUR A: SIMULASI NEGOSIASI & ANALISIS PROFITABILITAS PROYEK (6 cols) -->
+                <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-handshake-angle text-base"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900">Simulasi Negosiasi & Net Profit Proyek</h3>
+                                <p class="text-[11px] text-slate-500">Input nilai manual secara fleksibel atau tarik langsung dari RAB</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="syncRabToNegotiation(true)" class="btn btn-sm btn-secondary shrink-0 whitespace-nowrap self-start sm:self-auto">
+                            <i class="fa-solid fa-rotate text-blue-600"></i> Tarik Data RAB
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <label for="nego-modal-input" class="text-slate-600 font-bold block mb-1">Total Modal Proyek (Beli+Ongkir):</label>
+                            <div class="relative">
+                                <span class="absolute left-2.5 top-2 text-slate-400 font-bold text-xs">Rp</span>
+                                <input type="text" id="nego-modal-input" oninput="handleNegoCurrencyInput(this)" class="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-amber-500 font-mono font-extrabold text-sm text-slate-900 bg-white">
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <label for="nego-offer-input" class="text-slate-600 font-bold block mb-1">Nilai Penawaran Awal (Sebelum Diskon):</label>
+                            <div class="relative">
+                                <span class="absolute left-2.5 top-2 text-slate-400 font-bold text-xs">Rp</span>
+                                <input type="text" id="nego-offer-input" oninput="handleNegoCurrencyInput(this)" class="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-amber-500 font-mono font-extrabold text-sm text-blue-700 bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs font-bold mb-2">
+                            <span class="text-slate-700">Pilih / Geser Diskon Negosiasi (%):</span>
+                            <select id="nego-discount-select" onchange="syncNegoDiscountFromSelect(this.value)" class="px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-50 font-mono font-extrabold text-xs text-amber-800 focus:ring-2 focus:ring-amber-500 shrink-0">
+                                <!-- Populated 0% - 30% by JS -->
+                            </select>
+                        </div>
+                        <input type="range" id="nego-discount-slider" min="0" max="30" step="0.5" value="5" oninput="syncNegoDiscountFromSlider(this.value)" class="w-full accent-amber-500 cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <span>0% (Tanpa Diskon)</span>
+                            <span>10%</span>
+                            <span>20%</span>
+                            <span>30%</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-industrial-900 text-white space-y-2.5 text-xs">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-400">Harga Deal Setelah Diskon Negosiasi:</span>
+                            <span id="nego-deal-price" class="font-mono font-bold text-white shrink-0">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-400">Kewajiban Pajak (PPN + PPh):</span>
+                            <span id="nego-tax-burden" class="font-mono font-semibold text-rose-400 shrink-0">- Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-400">Modal Awal Barang & Ongkir:</span>
+                            <span id="nego-modal-burden" class="font-mono font-semibold text-slate-300 shrink-0">- Rp 0</span>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5">
+                            <div>
+                                <span class="font-bold text-amber-400 block">Estimasi Laba Bersih (Net Profit):</span>
+                                <span id="nego-margin-status" class="text-[11px] text-emerald-400">Margin Sehat</span>
+                            </div>
+                            <span id="nego-net-profit" class="font-mono text-lg sm:text-xl font-extrabold text-emerald-400 self-end sm:self-auto">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FITUR B: KALKULATOR TERMIN PEMBAYARAN & RETENSI 5% (6 cols) -->
+                <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-layer-group text-base"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900">Kalkulator Termin & Retensi Proyek</h3>
+                                <p class="text-[11px] text-slate-500">Rincian penagihan bertahap (DP, Progress, & Retensi 5%)</p>
+                            </div>
+                        </div>
+                        <select id="termin-scheme" onchange="calculateTerminSchedule()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white w-full sm:w-auto">
+                            <option value="30-40-25-5">DP 30% | T1 40% | T2 25% | Retensi 5%</option>
+                            <option value="20-50-25-5">DP 20% | T1 50% | T2 25% | Retensi 5%</option>
+                            <option value="0-95-5">Tanpa DP | Selesai 95% | Retensi 5%</option>
+                            <option value="0-100">Sekaligus 100% (BAST)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                        <span class="font-bold text-slate-700">Nilai Kontrak Acuan (Dari RAB):</span>
+                        <span id="termin-contract-total" class="font-mono font-extrabold text-sm text-blue-700 shrink-0">Rp 0</span>
+                    </div>
+
+                    <div class="table-responsive rounded-xl border border-slate-200">
+                        <table class="w-full min-w-[440px] text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">Tahap Penagihan</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">Porsi</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Nilai Bruto</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Bersih Cair (-PPh)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="termin-tbody" class="divide-y divide-slate-100">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FITUR C: CHECKLIST KELENGKAPAN DOKUMEN PENGADAAN & PROYEK -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-list-check text-base"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900">Checklist Administrasi Pengadaan, Pajak & Serah Terima Proyek</h3>
+                            <p class="text-xs text-slate-500">Pastikan seluruh dokumen lengkap sebelum pengajuan pencairan termin/pelunasan.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                        <span id="checklist-progress-badge" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold whitespace-nowrap">0 / 8 Selesai</span>
+                        <button type="button" onclick="resetChecklist()" class="btn btn-sm btn-secondary whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Checklist
+                        </button>
+                    </div>
+                </div>
+
+                <div id="checklist-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'tht_rab_tax_erp_v1';
+
+        const defaultChecklist = [
+            { id: 'chk-1', title: 'Surat Pesanan (SP) / SPK / Kontrak Ditandatangani', desc: 'Pastikan nilai kontrak, spesifikasi, dan jangka waktu pelaksanaan sesuai.', done: true },
+            { id: 'chk-2', title: 'Surat Jalan & Bukti Pengiriman Material / Barang', desc: 'Ditandatangani dan distempel oleh penerima barang di lokasi proyek.', done: true },
+            { id: 'chk-3', title: 'Dokumentasi Foto Proyek (0%, 50%, dan 100%)', desc: 'Foto instalasi MEP, panel, pengujian Megger, dan serah terima unit.', done: false },
+            { id: 'chk-4', title: 'Laporan Hasil Uji Teknis (Test & Commissioning Report)', desc: 'Sertifikat uji tahanan isolasi (Megger), grounding, dan fungsi sistem.', done: false },
+            { id: 'chk-5', title: 'Berita Acara Serah Terima (BAST) & Pemeriksaan (BAPP)', desc: 'Dokumen serah terima resmi dari CV. TRI HASTA TUNGGALINDO ke PPK.', done: false },
+            { id: 'chk-6', title: 'Invoice / Kuitansi Penagihan Bermeterai Cukup', desc: 'Dilengkapi nomor rekening perusahaan dan rincian nilai tagihan.', done: false },
+            { id: 'chk-7', title: 'e-Faktur Pajak Keluaran (Kode 010 / 020 / 030)', desc: 'Diterbitkan sesuai DPP dan tarif PPN yang berlaku.', done: false },
+            { id: 'chk-8', title: 'Arsip Bukti Potong PPh (Pasal 23 / 22 / 4 ayat 2)', desc: 'Meminta bukti potong resmi dari bendahara/klien untuk kredit pajak SPT Tahunan.', done: false }
+        ];
+
+        const defaultState = {
+            taxHistory: [],
+            rabMeta: {
+                proyek: 'Pengadaan & Instalasi Sistem CCTV dan Panel SDP',
+                klien: 'Dinas Pendidikan Kepemudaan dan Olahraga',
+                lokasi: 'Kabupaten Jembrana, Bali',
+                nomor: '014/RAB-THT/XII/2026',
+                tanggal: '15 Desember 2026',
+                direktur: 'Direktur Utama'
+            },
+            rabSettings: {
+                marginPct: 40,
+                ppnPct: 11,
+                pphPct: 2,
+                showModalCol: true
+            },
+            rabItems: [
+                { id: 'item-1', nama: 'IP Camera Outdoor 4MP PoE Weatherproof IP67 + Bracket', qty: 8, satuan: 'Unit', modalAwal: 1150000 },
+                { id: 'item-2', nama: 'NVR 8 Channel PoE Built-in + HDD Surveillance 2TB', qty: 1, satuan: 'Set', modalAwal: 3400000 },
+                { id: 'item-3', nama: 'Kabel UTP Cat6 Outdoor + Pipa Conduit High Impact & Aksesoris', qty: 250, satuan: 'Meter', modalAwal: 18500 },
+                { id: 'item-4', nama: 'Box Panel Sub Distribution Panel (SDP) 3 Phase 100A Lengkap', qty: 1, satuan: 'Unit', modalAwal: 9800000 },
+                { id: 'item-5', nama: 'Jasa Instalasi, Terminasi, Konfigurasi & Uji Commissioning', qty: 1, satuan: 'Ls', modalAwal: 3500000 }
+            ],
+            sellerNpwp: '',
+            invoiceData: {
+                noInv: '028/INV-THT/XII/2026',
+                tglInv: '15 Desember 2026',
+                klienNama: 'Dinas Pendidikan Kepemudaan dan Olahraga',
+                klienAlamat: 'Jl. Surapati No. 1, Negara, Kabupaten Jembrana, Bali',
+                klienNpwp: '00.145.892.4-908.000',
+                refSpk: 'SP-042/PPK-DISDIK/V6/XII/2026',
+                dueDate: '30 Desember 2026',
+                rekening: '',
+                kodeFaktur: '010',
+                nsfp: '010.004-26.48291088',
+                ppnRate: 11,
+                pphRate: 0,
+                priceMode: 'dpp',
+                items: [
+                    { id: 'inv-1', nama: 'Paket Pengadaan & Instalasi IP Camera Outdoor 4MP PoE (8 Unit) + NVR 8 Ch', qty: 1, satuan: 'Paket', hargaSatuan: 18500000 },
+                    { id: 'inv-2', nama: 'Pengadaan & Pemasangan Box Panel Sub Distribution Panel (SDP) 3 Phase 100A', qty: 1, satuan: 'Unit', hargaSatuan: 14200000 }
+                ]
+            },
+            checklist: defaultChecklist
+        };
+
+        let appState = loadAppState();
+        let lastTaxCalcSnapshot = null;
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                return JSON.parse(raw);
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Failed saving state', e);
+            }
+        }
+
+        // =====================================================================
+        // UTILITIES & FORMATTERS
+        // =====================================================================
+        function formatRupiah(num) {
+            const val = Math.round(Number(num) || 0);
+            return 'Rp ' + val.toLocaleString('id-ID');
+        }
+
+        function parseFormattedNumber(str) {
+            if (typeof str === 'number') return str;
+            return Number(String(str).replace(/[^0-9]/g, '')) || 0;
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgMap = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-industrial-900 text-amber-300 border border-amber-500/30',
+                error: 'bg-rose-600 text-white'
+            };
+            const iconMap = {
+                success: 'fa-circle-check',
+                info: 'fa-circle-info',
+                error: 'fa-triangle-exclamation'
+            };
+            toast.className = `${bgMap[type]} px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-bold pointer-events-auto transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${iconMap[type]} text-base"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyTextToClipboard(text, message = 'Teks berhasil disalin!') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(message, 'info');
+            } catch (e) {
+                showToast('Gagal menyalin teks', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = message;
+            document.getElementById('modal-footer').innerHTML = `
+                <button type="button" onclick="closeConfirmModal()" class="btn btn-sm btn-secondary">Batal</button>
+                <button type="button" id="modal-confirm-btn" class="btn btn-sm btn-primary">Konfirmasi</button>
+            `;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.onclick = () => {
+                onConfirm();
+                closeConfirmModal();
+            };
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function closeCustomModal() {
+            closeConfirmModal();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            const inactiveTabClass = 'nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-600 transition-all';
+            const activeTabClass = 'nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-bold border border-amber-500/40 sm:border-0 sm:border-b-2 sm:border-amber-500 text-amber-400 bg-amber-500/15 sm:bg-amber-500/5 transition-all';
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                btn.className = inactiveTabClass;
+            });
+            document.getElementById(`nav-btn-${tabId}`).className = activeTabClass;
+
+            if (tabId === 'rab' || tabId === 'invoice') {
+                resizeAllRabTextareas();
+            }
+            if (tabId === 'tools') {
+                calculateNegotiation();
+                calculateTerminSchedule();
+            }
+        }
+
+        // =====================================================================
+        // 1. KALKULATOR PAJAK 2 ARAH (PPN + PPh)
+        // =====================================================================
+        function getActiveTaxRates() {
+            const ppnSel = document.getElementById('tax-ppn-select').value;
+            const ppnPct = ppnSel === 'custom'
+                ? (parseFloat(document.getElementById('tax-ppn-custom').value) || 0)
+                : (parseFloat(ppnSel) || 0);
+
+            const pphSel = document.getElementById('tax-pph-select').value;
+            const pphPct = pphSel === 'custom'
+                ? (parseFloat(document.getElementById('tax-pph-custom').value) || 0)
+                : (parseFloat(pphSel) || 0);
+
+            return {
+                ppnPct,
+                pphPct,
+                ppnRate: ppnPct / 100,
+                pphRate: pphPct / 100,
+                pphMode: document.getElementById('tax-pph-mode').value
+            };
+        }
+
+        function toggleCustomTaxRate(type) {
+            const sel = document.getElementById(`tax-${type}-select`);
+            const inp = document.getElementById(`tax-${type}-custom`);
+            if (sel.value === 'custom') {
+                inp.classList.remove('hidden');
+                inp.focus();
+            } else {
+                inp.classList.add('hidden');
+            }
+        }
+
+        function setQuickTaxAmount(amount) {
+            const inputEl = document.getElementById('tax-input-display');
+            inputEl.value = amount.toLocaleString('id-ID');
+            calculateTwoWayTax();
+        }
+
+        function handleTaxInputFormat(inputEl) {
+            const raw = parseFormattedNumber(inputEl.value);
+            inputEl.value = raw > 0 ? raw.toLocaleString('id-ID') : '';
+            calculateTwoWayTax();
+        }
+
+        function calculateTwoWayTax() {
+            const nominal = parseFormattedNumber(document.getElementById('tax-input-display').value);
+            const { ppnPct, pphPct, ppnRate, pphRate, pphMode } = getActiveTaxRates();
+
+            document.querySelectorAll('.input-nominal-mirror').forEach(el => el.innerText = formatRupiah(nominal));
+            document.querySelectorAll('.lbl-ppn-rate').forEach(el => el.innerText = `${ppnPct}%`);
+            document.querySelectorAll('.lbl-pph-rate').forEach(el => el.innerText = `${pphPct}%`);
+
+            // SKENARIO 1: INPUT SEBAGAI HARGA DASAR / DPP (+ PPN & PPh)
+            const m1Dpp = nominal;
+            const m1Ppn = Math.round(m1Dpp * ppnRate);
+            const m1Invoice = m1Dpp + m1Ppn;
+            const m1Pph = Math.round(m1Dpp * pphRate);
+            const m1Final = pphMode === 'deduct' ? (m1Invoice - m1Pph) : (m1Invoice + m1Pph);
+
+            document.getElementById('m1-dpp').innerText = formatRupiah(m1Dpp);
+            document.getElementById('m1-ppn').innerText = `+ ${formatRupiah(m1Ppn)}`;
+            document.getElementById('m1-invoice').innerText = formatRupiah(m1Invoice);
+
+            if (pphMode === 'deduct') {
+                document.getElementById('m1-pph-label').innerHTML = `Dipotong PPh (${pphPct}% x DPP):`;
+                document.getElementById('m1-pph').innerText = `- ${formatRupiah(m1Pph)}`;
+                document.getElementById('m1-pph').className = 'font-mono font-bold text-rose-600';
+                document.getElementById('m1-final-title').innerText = 'Total Nilai Setelah Pajak:';
+                document.getElementById('m1-final-sub').innerText = 'DPP + PPN - PPh (Uang masuk rekening CV)';
+            } else {
+                document.getElementById('m1-pph-label').innerHTML = `Ditambah PPh Gross-Up (${pphPct}% x DPP):`;
+                document.getElementById('m1-pph').innerText = `+ ${formatRupiah(m1Pph)}`;
+                document.getElementById('m1-pph').className = 'font-mono font-bold text-emerald-600';
+                document.getElementById('m1-final-title').innerText = 'Total Nilai + PPN + PPh:';
+                document.getElementById('m1-final-sub').innerText = 'DPP + PPN + PPh (Ditanggung / Gross-Up)';
+            }
+            document.getElementById('m1-final').innerText = formatRupiah(m1Final);
+
+            // SKENARIO 2: INPUT SEBAGAI NILAI KONTRAK / TOTAL AKHIR (- PPN & PPh)
+            const m2Gross = nominal;
+            const m2Dpp = ppnRate > 0 ? Math.round(m2Gross / (1 + ppnRate)) : m2Gross;
+            const m2Ppn = m2Gross - m2Dpp;
+            const m2Pph = Math.round(m2Dpp * pphRate);
+            const m2Net = m2Dpp - m2Pph;
+
+            document.getElementById('m2-gross').innerText = formatRupiah(m2Gross);
+            document.getElementById('m2-dpp').innerText = formatRupiah(m2Dpp);
+            document.getElementById('m2-ppn').innerText = formatRupiah(m2Ppn);
+            document.getElementById('m2-pph').innerText = `- ${formatRupiah(m2Pph)}`;
+            document.getElementById('m2-net').innerText = formatRupiah(m2Net);
+
+            lastTaxCalcSnapshot = {
+                nominal, ppnPct, pphPct, pphMode,
+                m1: { dpp: m1Dpp, ppn: m1Ppn, invoice: m1Invoice, pph: m1Pph, final: m1Final },
+                m2: { gross: m2Gross, dpp: m2Dpp, ppn: m2Ppn, pph: m2Pph, net: m2Net }
+            };
+        }
+
+        function copyTaxSummary(mode) {
+            if (!lastTaxCalcSnapshot) return;
+            const s = lastTaxCalcSnapshot;
+            let text = '';
+            if (mode === 'mode1') {
+                text = [
+                    `PERHITUNGAN PAJAK (+PPN & PPh) - CV. TRI HASTA TUNGGALINDO`,
+                    `Harga Dasar (DPP): ${formatRupiah(s.m1.dpp)}`,
+                    `PPN (${s.ppnPct}%): + ${formatRupiah(s.m1.ppn)}`,
+                    `Nilai Invoice (DPP + PPN): ${formatRupiah(s.m1.invoice)}`,
+                    `PPh (${s.pphPct}%): ${s.pphMode === 'deduct' ? '-' : '+'} ${formatRupiah(s.m1.pph)}`,
+                    `Total Nilai Setelah Pajak: ${formatRupiah(s.m1.final)}`
+                ].join('\n');
+            } else {
+                text = [
+                    `URAI PAJAK KONTRAK (-PPN & PPh) - CV. TRI HASTA TUNGGALINDO`,
+                    `Nilai Kontrak (Inklusif PPN): ${formatRupiah(s.m2.gross)}`,
+                    `Nilai Sebelum Pajak (DPP Murni): ${formatRupiah(s.m2.dpp)}`,
+                    `Unsur PPN (${s.ppnPct}%): ${formatRupiah(s.m2.ppn)}`,
+                    `Potongan PPh (${s.pphPct}%): - ${formatRupiah(s.m2.pph)}`,
+                    `Estimasi Uang Bersih Diterima CV: ${formatRupiah(s.m2.net)}`
+                ].join('\n');
+            }
+            copyTextToClipboard(text, 'Rincian perhitungan pajak disalin ke clipboard!');
+        }
+
+        function saveTaxHistory(modeLabel) {
+            if (!lastTaxCalcSnapshot || lastTaxCalcSnapshot.nominal <= 0) {
+                showToast('Masukkan nominal lebih dari Rp 0 terlebih dahulu', 'error');
+                return;
+            }
+            const s = lastTaxCalcSnapshot;
+            const isMode1 = modeLabel.includes('+Pajak');
+            const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WITA';
+
+            appState.taxHistory.unshift({
+                id: 'hist-' + Date.now(),
+                time: nowStr,
+                mode: modeLabel,
+                input: s.nominal,
+                dpp: isMode1 ? s.m1.dpp : s.m2.dpp,
+                ppn: isMode1 ? s.m1.ppn : s.m2.ppn,
+                pph: isMode1 ? s.m1.pph : s.m2.pph,
+                result: isMode1 ? s.m1.final : s.m2.net
+            });
+
+            if (appState.taxHistory.length > 25) appState.taxHistory.pop();
+            saveAppState();
+            renderTaxHistory();
+            showToast('Hasil perhitungan pajak disimpan ke riwayat', 'success');
+        }
+
+        function renderTaxHistory() {
+            const tbody = document.getElementById('tax-history-tbody');
+            const mobileContainer = document.getElementById('tax-history-mobile');
+            if (!tbody || !mobileContainer) return;
+
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            if (!appState.taxHistory || appState.taxHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Belum ada riwayat perhitungan pajak tersimpan.</td></tr>`;
+                mobileContainer.innerHTML = `<div class="py-6 px-4 text-center text-slate-400 text-xs">Belum ada riwayat perhitungan pajak tersimpan.</div>`;
+                return;
+            }
+
+            appState.taxHistory.forEach(h => {
+                const isPlus = h.mode.includes('+Pajak');
+                const badgeClass = isPlus ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${h.mode}</span>
+                        <span class="text-[11px] text-slate-400 ml-1.5">${h.time}</span>
+                    </td>
+                    <td class="py-3 px-4 text-right font-mono font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(h.input)}</td>
+                    <td class="py-3 px-4 text-right font-mono text-slate-700 whitespace-nowrap">${formatRupiah(h.dpp)}</td>
+                    <td class="py-3 px-4 text-right font-mono text-blue-600 whitespace-nowrap">${formatRupiah(h.ppn)}</td>
+                    <td class="py-3 px-4 text-right font-mono text-rose-600 whitespace-nowrap">${formatRupiah(h.pph)}</td>
+                    <td class="py-3 px-4 text-right font-mono font-extrabold text-slate-950 whitespace-nowrap">${formatRupiah(h.result)}</td>
+                `;
+                tbody.appendChild(tr);
+
+                const card = document.createElement('div');
+                card.className = 'p-4 space-y-2.5 text-xs';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${h.mode}</span>
+                        <span class="text-[11px] text-slate-400">${h.time}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">Nominal Input</span>
+                            <span class="font-mono font-bold text-slate-900">${formatRupiah(h.input)}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-slate-500 block">DPP</span>
+                            <span class="font-mono font-bold text-slate-800">${formatRupiah(h.dpp)}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-blue-600 block">PPN</span>
+                            <span class="font-mono font-semibold text-blue-700">${formatRupiah(h.ppn)}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-rose-600 block">PPh</span>
+                            <span class="font-mono font-semibold text-rose-700">${formatRupiah(h.pph)}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="font-bold text-slate-600">Hasil Bersih:</span>
+                        <span class="font-mono text-sm font-extrabold text-slate-950">${formatRupiah(h.result)}</span>
+                    </div>
+                `;
+                mobileContainer.appendChild(card);
+            });
+        }
+
+        function clearTaxHistory() {
+            if (!appState.taxHistory || appState.taxHistory.length === 0) return;
+            openConfirmModal(
+                'Hapus Riwayat Perhitungan',
+                '<p>Apakah Anda yakin ingin menghapus seluruh riwayat perhitungan pajak tersimpan?</p>',
+                () => {
+                    appState.taxHistory = [];
+                    saveAppState();
+                    renderTaxHistory();
+                    showToast('Riwayat perhitungan dihapus', 'info');
+                }
+            );
+        }
+
+        // =====================================================================
+        // 2. PEMBUAT RAB DENGAN KOP PERUSAHAAN CV. TRI HASTA TUNGGALINDO
+        // =====================================================================
+        function calculateRabUnitSellingPrice(modalAwal) {
+            const m = Math.max(0, Number(modalAwal) || 0);
+            const marginRate = (Number(appState.rabSettings.marginPct) || 0) / 100;
+            const ppnRate = (Number(appState.rabSettings.ppnPct) || 0) / 100;
+            const pphRate = (Number(appState.rabSettings.pphPct) || 0) / 100;
+
+            const hargaSetelahMargin = Math.round(m * (1 + marginRate));
+            const nilaiPpn = Math.round(hargaSetelahMargin * ppnRate);
+            const nilaiPph = Math.round(hargaSetelahMargin * pphRate);
+            const hargaSatuanRab = hargaSetelahMargin + nilaiPpn + nilaiPph;
+
+            return { hargaSetelahMargin, nilaiPpn, nilaiPph, hargaSatuanRab };
+        }
+
+        function loadRabMetaToInputs() {
+            const m = appState.rabMeta;
+            const s = appState.rabSettings;
+            document.getElementById('rab-meta-proyek').value = m.proyek;
+            document.getElementById('rab-meta-klien').value = m.klien;
+            document.getElementById('rab-meta-lokasi').value = m.lokasi;
+            document.getElementById('rab-meta-nomor').value = m.nomor;
+            document.getElementById('rab-meta-tanggal').value = m.tanggal;
+            document.getElementById('rab-meta-direktur').value = m.direktur;
+            document.getElementById('rab-sign-date').innerText = m.tanggal;
+
+            document.getElementById('rab-margin-pct').value = s.marginPct;
+            document.getElementById('rab-ppn-pct').value = s.ppnPct;
+            document.getElementById('rab-pph-pct').value = s.pphPct;
+        }
+
+        function saveRabMeta() {
+            appState.rabMeta = {
+                proyek: document.getElementById('rab-meta-proyek').value,
+                klien: document.getElementById('rab-meta-klien').value,
+                lokasi: document.getElementById('rab-meta-lokasi').value,
+                nomor: document.getElementById('rab-meta-nomor').value,
+                tanggal: document.getElementById('rab-meta-tanggal').value,
+                direktur: document.getElementById('rab-meta-direktur').value
+            };
+            document.getElementById('rab-sign-date').innerText = appState.rabMeta.tanggal;
+            saveAppState();
+        }
+
+        function updateRabGlobalSettings() {
+            appState.rabSettings.marginPct = Math.max(0, parseFloat(document.getElementById('rab-margin-pct').value) || 0);
+            appState.rabSettings.ppnPct = parseFloat(document.getElementById('rab-ppn-pct').value) || 0;
+            appState.rabSettings.pphPct = parseFloat(document.getElementById('rab-pph-pct').value) || 0;
+            saveAppState();
+            renderRabTable();
+            syncRabToNegotiation(false);
+            calculateTerminSchedule();
+        }
+
+        function toggleInternalModalColumn() {
+            appState.rabSettings.showModalCol = !appState.rabSettings.showModalCol;
+            saveAppState();
+            applyModalColumnVisibility();
+        }
+
+        function applyModalColumnVisibility() {
+            const show = appState.rabSettings.showModalCol;
+            const btn = document.getElementById('toggle-modal-col-btn');
+            document.querySelectorAll('.internal-only').forEach(el => {
+                if (show) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            if (btn) {
+                btn.innerHTML = show
+                    ? '<i class="fa-solid fa-eye"></i> Kolom Modal: TAMPIL'
+                    : '<i class="fa-solid fa-eye-slash"></i> Kolom Modal: SEMBUNYI';
+            }
+        }
+
+        function addNewRabRow() {
+            appState.rabItems.push({
+                id: 'item-' + Date.now(),
+                nama: 'Item Pekerjaan / Pengadaan Material MEP Baru',
+                qty: 1,
+                satuan: 'Unit',
+                modalAwal: 1000000
+            });
+            saveAppState();
+            renderRabTable();
+            syncRabToNegotiation(false);
+            calculateTerminSchedule();
+            showToast('Baris item RAB baru ditambahkan', 'success');
+        }
+
+        function updateRabItemField(id, field, value) {
+            const idx = appState.rabItems.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            appState.rabItems[idx][field] = (field === 'qty' || field === 'modalAwal')
+                ? Math.max(0, Number(value) || 0)
+                : value;
+            saveAppState();
+            renderRabTable();
+            syncRabToNegotiation(false);
+            calculateTerminSchedule();
+        }
+
+        function removeRabRow(id) {
+            if (appState.rabItems.length <= 1) {
+                showToast('Minimal harus terdapat 1 item dalam RAB', 'error');
+                return;
+            }
+            appState.rabItems = appState.rabItems.filter(x => x.id !== id);
+            saveAppState();
+            renderRabTable();
+            syncRabToNegotiation(false);
+            calculateTerminSchedule();
+            showToast('Baris item RAB dihapus', 'info');
+        }
+
+        function exportRabToCsv() {
+            const headers = ['No', 'Uraian Barang / Pekerjaan', 'Volume', 'Satuan', 'Harga Satuan Awal (Modal)', 'Harga Satuan RAB (Sudah Termasuk PPN & PPh)', 'Jumlah Harga RAB'];
+            const rows = appState.rabItems.map((item, idx) => {
+                const calc = calculateRabUnitSellingPrice(item.modalAwal);
+                return [
+                    idx + 1,
+                    `"${item.nama.replace(/"/g, '""')}"`,
+                    item.qty,
+                    `"${item.satuan}"`,
+                    item.modalAwal,
+                    calc.hargaSatuanRab,
+                    item.qty * calc.hargaSatuanRab
+                ];
+            });
+            const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `RAB_CV_Tri_Hasta_Tunggalindo_${appState.rabMeta.nomor.replace(/\//g, '-')}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('File CSV RAB berhasil diunduh', 'success');
+        }
+
+        function autoResizeTextarea(el) {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = (el.scrollHeight) + 'px';
+        }
+
+        function resizeAllRabTextareas() {
+            document.querySelectorAll('textarea.auto-grow').forEach(ta => autoResizeTextarea(ta));
+        }
+
+        function escapeHtmlText(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderRabTable() {
+            const tbody = document.getElementById('rab-tbody');
+            tbody.innerHTML = '';
+
+            let totalModalAll = 0;
+            let totalProfitAll = 0;
+            let totalTaxAll = 0;
+            let grandTotalRab = 0;
+
+            appState.rabItems.forEach((item, index) => {
+                const calc = calculateRabUnitSellingPrice(item.modalAwal);
+                const subModal = item.qty * item.modalAwal;
+                const subRab = item.qty * calc.hargaSatuanRab;
+                const subProfit = item.qty * (calc.hargaSetelahMargin - item.modalAwal);
+                const subTax = item.qty * (calc.nilaiPpn + calc.nilaiPph);
+
+                totalModalAll += subModal;
+                totalProfitAll += subProfit;
+                totalTaxAll += subTax;
+                grandTotalRab += subRab;
+
+                const safeNama = escapeHtmlText(item.nama);
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/70 transition align-top';
+                tr.innerHTML = `
+                    <td class="border border-slate-400 py-2.5 px-2 text-center font-semibold text-slate-700">${index + 1}</td>
+                    <td class="border border-slate-400 py-2 px-2.5 wrap-cell">
+                        <textarea rows="2" oninput="autoResizeTextarea(this)" onchange="updateRabItemField('${item.id}', 'nama', this.value)" placeholder="Ketik nama barang / uraian pekerjaan..." class="auto-grow font-semibold text-slate-900 bg-transparent focus:bg-amber-50/70 focus:outline-none rounded px-1.5 py-1 text-xs">${safeNama}</textarea>
+                        <div class="rab-print-text hidden font-semibold text-slate-900 text-xs">${safeNama}</div>
+                    </td>
+                    <td class="border border-slate-400 py-2 px-1.5 text-center">
+                        <input type="number" value="${item.qty}" min="1" step="1" onchange="updateRabItemField('${item.id}', 'qty', Number(this.value))" class="w-full text-center font-mono font-bold text-slate-900 bg-transparent focus:bg-amber-50/70 focus:outline-none rounded py-1">
+                    </td>
+                    <td class="border border-slate-400 py-2 px-1.5 text-center wrap-cell">
+                        <input type="text" value="${escapeHtmlText(item.satuan)}" onchange="updateRabItemField('${item.id}', 'satuan', this.value)" class="w-full text-center font-semibold text-slate-700 bg-transparent focus:bg-amber-50/70 focus:outline-none rounded py-1">
+                    </td>
+                    <td class="internal-only border border-slate-400 py-2 px-2 text-right bg-amber-50/50">
+                        <input type="number" value="${item.modalAwal}" min="0" step="100" onchange="updateRabItemField('${item.id}', 'modalAwal', Number(this.value))" title="Edit Harga Satuan Awal (Modal + Ongkir)" class="w-full text-right font-mono font-bold text-amber-900 bg-white border border-amber-300 focus:border-amber-600 focus:outline-none rounded-lg px-2 py-1">
+                    </td>
+                    <td class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-bold text-slate-900 wrap-cell">
+                        ${formatRupiah(calc.hargaSatuanRab)}
+                    </td>
+                    <td class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-extrabold text-slate-950 wrap-cell">
+                        ${formatRupiah(subRab)}
+                    </td>
+                    <td class="no-print border border-slate-400 py-2 px-1.5 text-center">
+                        <button type="button" onclick="removeRabRow('${item.id}')" title="Hapus Baris" class="btn btn-xs btn-danger w-full">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Auto-adjust textarea heights after DOM insertion
+            requestAnimationFrame(() => resizeAllRabTextareas());
+
+            // Update Footer & KPI Cards
+            document.getElementById('rab-tfoot-modal').innerText = formatRupiah(totalModalAll);
+            document.getElementById('rab-tfoot-total').innerText = formatRupiah(grandTotalRab);
+            document.getElementById('rab-stat-modal').innerText = formatRupiah(totalModalAll);
+            document.getElementById('rab-stat-profit').innerText = formatRupiah(totalProfitAll);
+            document.getElementById('rab-stat-tax').innerText = formatRupiah(totalTaxAll);
+            document.getElementById('rab-stat-grand').innerText = formatRupiah(grandTotalRab);
+            document.getElementById('rab-stat-margin-lbl').innerText = `${appState.rabSettings.marginPct}%`;
+
+            const terbilangStr = grandTotalRab > 0 ? (terbilangIndonesia(grandTotalRab).trim() + ' Rupiah') : 'Nol Rupiah';
+            document.getElementById('rab-terbilang').innerText = terbilangStr;
+
+            // Apply internal modal column visibility state
+            applyModalColumnVisibility();
+        }
+
+        function openMepPresetModal() {
+            const presets = [
+                { nama: 'Kabel Feeder NYYHY 4x16 mm2 Supreme + Conduit PVC High Impact & Aksesoris Terpasang', qty: 50, satuan: 'Meter', modalAwal: 145000 },
+                { nama: 'Box Panel MDP (Main Distribution Panel) 3 Phase 250A Plat 2mm Powder Coating IP55 Lengkap', qty: 1, satuan: 'Unit', modalAwal: 18500000 },
+                { nama: 'Jasa Pengujian Tahanan Isolasi (Megger Test Kyoritsu 3005A), Grounding & Laporan Uji K3 Listrik', qty: 1, satuan: 'Paket', modalAwal: 3250000 },
+                { nama: 'Unit AC Cassette Inverter 3 PK R32 + Pipa Tembaga Hoda 0.81mm, Drain & Instalasi Terpasang', qty: 2, satuan: 'Unit', modalAwal: 16200000 },
+                { nama: 'Pompa Booster Centrifugal Multistage Stainless 1.5 kW + Panel Kontrol Otomatis Pressure Switch', qty: 1, satuan: 'Set', modalAwal: 8750000 }
+            ];
+
+            const listHtml = presets.map((p, i) => `
+                <div class="p-3 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1 flex-1 min-w-0">
+                        <p class="font-bold text-xs text-slate-900 wrap-cell">${p.nama}</p>
+                        <p class="text-[11px] text-slate-500">Vol: <strong>${p.qty} ${p.satuan}</strong> | Modal Awal: <strong class="text-amber-700">${formatRupiah(p.modalAwal)}</strong></p>
+                    </div>
+                    <button type="button" onclick="insertMepPresetItem(${i})" class="btn btn-xs btn-primary shrink-0">
+                        <i class="fa-solid fa-plus"></i> Tambahkan
+                    </button>
+                </div>
+            `).join('');
+
+            window._mepPresetsCache = presets;
+            document.getElementById('modal-title').innerText = 'Template Cepat Item Pekerjaan & Material MEP';
+            document.getElementById('modal-body').innerHTML = `<div class="space-y-2.5">${listHtml}</div>`;
+            document.getElementById('modal-footer').innerHTML = `<button type="button" onclick="closeConfirmModal()" class="btn btn-sm btn-secondary">Tutup</button>`;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function insertMepPresetItem(idx) {
+            const p = window._mepPresetsCache[idx];
+            if (!p) return;
+            appState.rabItems.push({
+                id: 'item-' + Date.now(),
+                nama: p.nama,
+                qty: p.qty,
+                satuan: p.satuan,
+                modalAwal: p.modalAwal
+            });
+            saveAppState();
+            renderRabTable();
+            showToast('Template item MEP ditambahkan ke RAB', 'success');
+        }
+
+        function terbilangIndonesia(angka) {
+            const bilangan = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+            angka = Math.floor(Math.abs(angka));
+            if (angka === 0) return '';
+            if (angka < 12) return ' ' + bilangan[angka];
+            if (angka < 20) return terbilangIndonesia(angka - 10) + ' Belas';
+            if (angka < 100) return terbilangIndonesia(Math.floor(angka / 10)) + ' Puluh' + terbilangIndonesia(angka % 10);
+            if (angka < 200) return ' Seratus' + terbilangIndonesia(angka - 100);
+            if (angka < 1000) return terbilangIndonesia(Math.floor(angka / 100)) + ' Ratus' + terbilangIndonesia(angka % 100);
+            if (angka < 2000) return ' Seribu' + terbilangIndonesia(angka - 1000);
+            if (angka < 1000000) return terbilangIndonesia(Math.floor(angka / 1000)) + ' Ribu' + terbilangIndonesia(angka % 1000);
+            if (angka < 1000000000) return terbilangIndonesia(Math.floor(angka / 1000000)) + ' Juta' + terbilangIndonesia(angka % 1000000);
+            if (angka < 1000000000000) return terbilangIndonesia(Math.floor(angka / 1000000000)) + ' Miliar' + terbilangIndonesia(angka % 1000000000);
+            return terbilangIndonesia(Math.floor(angka / 1000000000000)) + ' Triliun' + terbilangIndonesia(angka % 1000000000000);
+        }
+
+        // =====================================================================
+        // 2B. PEMBUAT INVOICE KOMERSIAL & FAKTUR PAJAK (E-FAKTUR)
+        // =====================================================================
+        function syncSellerNpwp(val) {
+            appState.sellerNpwp = val;
+            const disp = document.getElementById('fp-penjual-npwp');
+            if (disp) disp.innerText = val || '-';
+            saveAppState();
+        }
+
+        function ensureInvoiceData() {
+            if (!appState.invoiceData) {
+                appState.invoiceData = JSON.parse(JSON.stringify(defaultState.invoiceData));
+            }
+        }
+
+        function loadInvoiceToInputs() {
+            ensureInvoiceData();
+            const d = appState.invoiceData;
+            document.getElementById('inv-no').value = d.noInv;
+            document.getElementById('inv-tgl').value = d.tglInv;
+            document.getElementById('inv-klien-nama').value = d.klienNama;
+            document.getElementById('inv-klien-alamat').value = d.klienAlamat;
+            document.getElementById('inv-klien-npwp').value = d.klienNpwp;
+            document.getElementById('inv-ref-spk').value = d.refSpk;
+            document.getElementById('inv-due-date').value = d.dueDate;
+            document.getElementById('inv-rekening').value = d.rekening;
+            document.getElementById('inv-kode-faktur').value = d.kodeFaktur;
+            document.getElementById('fp-nsfp').value = d.nsfp;
+            document.getElementById('inv-ppn-rate').value = d.ppnRate;
+            document.getElementById('inv-pph-rate').value = d.pphRate;
+            document.getElementById('inv-price-mode').value = d.priceMode;
+        }
+
+        function saveAndRenderInvoice() {
+            ensureInvoiceData();
+            const d = appState.invoiceData;
+            d.noInv = document.getElementById('inv-no').value;
+            d.tglInv = document.getElementById('inv-tgl').value;
+            d.klienNama = document.getElementById('inv-klien-nama').value;
+            d.klienAlamat = document.getElementById('inv-klien-alamat').value;
+            d.klienNpwp = document.getElementById('inv-klien-npwp').value;
+            d.refSpk = document.getElementById('inv-ref-spk').value;
+            d.dueDate = document.getElementById('inv-due-date').value;
+            d.rekening = document.getElementById('inv-rekening').value;
+            d.kodeFaktur = document.getElementById('inv-kode-faktur').value;
+            d.nsfp = document.getElementById('fp-nsfp').value;
+            d.ppnRate = Number(document.getElementById('inv-ppn-rate').value) || 0;
+            d.pphRate = Number(document.getElementById('inv-pph-rate').value) || 0;
+            d.priceMode = document.getElementById('inv-price-mode').value;
+
+            saveAppState();
+            renderInvoiceAndFaktur();
+        }
+
+        function pullRabItemsToInvoice() {
+            ensureInvoiceData();
+            const ppnRate = (Number(appState.rabSettings.ppnPct) || 0) / 100;
+            const pphRate = (Number(appState.rabSettings.pphPct) || 0) / 100;
+
+            appState.invoiceData.items = appState.rabItems.map((item, idx) => {
+                const calc = calculateRabUnitSellingPrice(item.modalAwal);
+                // Ekstrak DPP murni dari harga satuan RAB
+                const dppSatuan = Math.round(calc.hargaSatuanRab / (1 + ppnRate + pphRate));
+                return {
+                    id: 'inv-rab-' + idx + '-' + Date.now(),
+                    nama: item.nama,
+                    qty: item.qty,
+                    satuan: item.satuan,
+                    hargaSatuan: dppSatuan
+                };
+            });
+
+            appState.invoiceData.priceMode = 'dpp';
+            appState.invoiceData.klienNama = appState.rabMeta.klien || appState.invoiceData.klienNama;
+            appState.invoiceData.klienAlamat = appState.rabMeta.lokasi || appState.invoiceData.klienAlamat;
+            loadInvoiceToInputs();
+            saveAndRenderInvoice();
+            showToast('Seluruh item RAB berhasil ditarik ke Invoice & Faktur Pajak!', 'success');
+        }
+
+        function addInvoiceItemRow() {
+            ensureInvoiceData();
+            appState.invoiceData.items.push({
+                id: 'inv-item-' + Date.now(),
+                nama: 'Pengadaan / Jasa Instalasi MEP Tambahan',
+                qty: 1,
+                satuan: 'Unit',
+                hargaSatuan: 2500000
+            });
+            saveAppState();
+            renderInvoiceAndFaktur();
+            showToast('Baris item invoice ditambahkan', 'success');
+        }
+
+        function updateInvoiceItemField(id, field, val) {
+            ensureInvoiceData();
+            const idx = appState.invoiceData.items.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            appState.invoiceData.items[idx][field] = (field === 'qty' || field === 'hargaSatuan') ? Math.max(0, Number(val) || 0) : val;
+            saveAppState();
+            renderInvoiceAndFaktur();
+        }
+
+        function removeInvoiceItemRow(id) {
+            ensureInvoiceData();
+            if (appState.invoiceData.items.length <= 1) {
+                showToast('Minimal harus ada 1 baris item dalam Invoice', 'error');
+                return;
+            }
+            appState.invoiceData.items = appState.invoiceData.items.filter(x => x.id !== id);
+            saveAppState();
+            renderInvoiceAndFaktur();
+        }
+
+        function renderInvoiceAndFaktur() {
+            ensureInvoiceData();
+            const d = appState.invoiceData;
+            const ppnRate = d.ppnRate / 100;
+            const pphRate = d.pphRate / 100;
+
+            const invTbody = document.getElementById('invoice-tbody');
+            const fpTbody = document.getElementById('fp-tbody');
+            invTbody.innerHTML = '';
+            fpTbody.innerHTML = '';
+
+            let totalDpp = 0;
+
+            d.items.forEach((item, idx) => {
+                const rawUnit = Number(item.hargaSatuan) || 0;
+                const dppUnit = d.priceMode === 'inclusive' && ppnRate > 0
+                    ? Math.round(rawUnit / (1 + ppnRate))
+                    : rawUnit;
+                const subDpp = item.qty * dppUnit;
+                totalDpp += subDpp;
+
+                const safeNama = escapeHtmlText(item.nama);
+
+                // Row untuk Invoice Komersial
+                const trInv = document.createElement('tr');
+                trInv.className = 'hover:bg-slate-50/70 align-top';
+                trInv.innerHTML = `
+                    <td class="border border-slate-400 py-2.5 px-2 text-center font-semibold text-slate-700">${idx + 1}</td>
+                    <td class="border border-slate-400 py-2 px-2.5 wrap-cell">
+                        <textarea rows="2" oninput="autoResizeTextarea(this)" onchange="updateInvoiceItemField('${item.id}', 'nama', this.value)" class="auto-grow font-semibold text-slate-900 bg-transparent focus:bg-amber-50/70 focus:outline-none rounded px-1.5 py-1 text-xs">${safeNama}</textarea>
+                        <div class="rab-print-text hidden font-semibold text-slate-900 text-xs">${safeNama}</div>
+                    </td>
+                    <td class="border border-slate-400 py-2 px-1.5 text-center">
+                        <input type="number" value="${item.qty}" min="1" onchange="updateInvoiceItemField('${item.id}', 'qty', this.value)" class="w-full text-center font-mono font-bold text-slate-900 bg-transparent rounded py-1">
+                    </td>
+                    <td class="border border-slate-400 py-2 px-1.5 text-center">
+                        <input type="text" value="${escapeHtmlText(item.satuan)}" onchange="updateInvoiceItemField('${item.id}', 'satuan', this.value)" class="w-full text-center font-semibold text-slate-700 bg-transparent rounded py-1">
+                    </td>
+                    <td class="border border-slate-400 py-2 px-2 text-right">
+                        <input type="number" value="${item.hargaSatuan}" min="0" step="100" onchange="updateInvoiceItemField('${item.id}', 'hargaSatuan', this.value)" class="w-full text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg px-2 py-1">
+                    </td>
+                    <td class="border border-slate-400 py-2.5 px-2.5 text-right font-mono font-extrabold text-slate-950 wrap-cell">
+                        ${formatRupiah(subDpp)}
+                    </td>
+                    <td class="no-print border border-slate-400 py-2 px-1.5 text-center">
+                        <button type="button" onclick="removeInvoiceItemRow('${item.id}')" class="btn btn-xs btn-danger w-full"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                `;
+                invTbody.appendChild(trInv);
+
+                // Row untuk Draft Faktur Pajak
+                const trFp = document.createElement('tr');
+                trFp.innerHTML = `
+                    <td class="border border-slate-800 p-2 text-center">${idx + 1}</td>
+                    <td class="border border-slate-800 p-2 wrap-cell">${safeNama} (${item.qty} ${escapeHtmlText(item.satuan)} x ${formatRupiah(dppUnit)})</td>
+                    <td class="border border-slate-800 p-2 text-right font-semibold">${formatRupiah(subDpp)}</td>
+                `;
+                fpTbody.appendChild(trFp);
+            });
+
+            requestAnimationFrame(() => resizeAllRabTextareas());
+
+            const totalPpn = Math.round(totalDpp * ppnRate);
+            const totalPph = Math.round(totalDpp * pphRate);
+            const grandTotalInvoice = totalDpp + totalPpn - totalPph;
+
+            document.getElementById('inv-lbl-ppn').innerText = `${d.ppnRate}%`;
+            document.getElementById('inv-tfoot-dpp').innerText = formatRupiah(totalDpp);
+            document.getElementById('inv-tfoot-ppn').innerText = formatRupiah(totalPpn);
+
+            const pphRow = document.getElementById('inv-row-pph');
+            if (d.pphRate > 0) {
+                pphRow.classList.remove('hidden');
+                document.getElementById('inv-lbl-pph').innerText = `${d.pphRate}%`;
+                document.getElementById('inv-tfoot-pph').innerText = `- ${formatRupiah(totalPph)}`;
+            } else {
+                pphRow.classList.add('hidden');
+            }
+
+            document.getElementById('inv-tfoot-grand').innerText = formatRupiah(grandTotalInvoice);
+            document.getElementById('inv-sign-tgl').innerText = d.tglInv;
+            document.getElementById('inv-terbilang').innerText = grandTotalInvoice > 0
+                ? (terbilangIndonesia(grandTotalInvoice).trim() + ' Rupiah')
+                : 'Nol Rupiah';
+
+            // Sync ke Draft Faktur Pajak
+            document.getElementById('fp-kode-badge').innerText = `KODE ${d.kodeFaktur}`;
+            document.getElementById('fp-pembeli-nama').innerText = d.klienNama;
+            document.getElementById('fp-pembeli-alamat').innerText = d.klienAlamat;
+            document.getElementById('fp-pembeli-npwp').innerText = d.klienNpwp;
+            document.getElementById('fp-total-jual').innerText = formatRupiah(totalDpp);
+            document.getElementById('fp-dpp').innerText = formatRupiah(totalDpp);
+            document.getElementById('fp-ppn-pct').innerText = `${d.ppnRate}%`;
+            document.getElementById('fp-ppn').innerText = formatRupiah(totalPpn);
+            document.getElementById('fp-tgl').innerText = d.tglInv;
+        }
+
+        function printSpecificDoc(modeClass) {
+            document.body.classList.add(modeClass);
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove(modeClass);
+            }, 400);
+        }
+
+        // =====================================================================
+        // 3. FITUR PERENCANAAN & PENGADAAN (NEGOSIASI, TERMIN & CHECKLIST)
+        // =====================================================================
+        function getRabTotalsSnapshot() {
+            let totalModal = 0;
+            let grandTotal = 0;
+            appState.rabItems.forEach(item => {
+                const calc = calculateRabUnitSellingPrice(item.modalAwal);
+                totalModal += item.qty * item.modalAwal;
+                grandTotal += item.qty * calc.hargaSatuanRab;
+            });
+            return { totalModal, grandTotal };
+        }
+
+        function populateNegoDiscountDropdown() {
+            const sel = document.getElementById('nego-discount-select');
+            if (!sel) return;
+            sel.innerHTML = '';
+            for (let p = 0; p <= 30; p += 0.5) {
+                const opt = document.createElement('option');
+                opt.value = String(p);
+                opt.text = `${p % 1 === 0 ? p.toFixed(0) : p.toFixed(1)}%`;
+                if (p === 5) opt.selected = true;
+                sel.appendChild(opt);
+            }
+        }
+
+        function syncNegoDiscountFromSelect(val) {
+            document.getElementById('nego-discount-slider').value = val;
+            calculateNegotiation();
+        }
+
+        function syncNegoDiscountFromSlider(val) {
+            document.getElementById('nego-discount-select').value = String(parseFloat(val));
+            calculateNegotiation();
+        }
+
+        function handleNegoCurrencyInput(inputEl) {
+            const num = parseFormattedNumber(inputEl.value);
+            inputEl.value = num > 0 ? num.toLocaleString('id-ID') : '';
+            calculateNegotiation();
+        }
+
+        function syncRabToNegotiation(notify = false) {
+            const { totalModal, grandTotal } = getRabTotalsSnapshot();
+            document.getElementById('nego-modal-input').value = totalModal.toLocaleString('id-ID');
+            document.getElementById('nego-offer-input').value = grandTotal.toLocaleString('id-ID');
+            calculateNegotiation();
+            if (notify) {
+                showToast('Nilai Modal & Penawaran berhasil ditarik dari RAB!', 'info');
+            }
+        }
+
+        function calculateNegotiation() {
+            const totalModal = parseFormattedNumber(document.getElementById('nego-modal-input').value);
+            const grandTotal = parseFormattedNumber(document.getElementById('nego-offer-input').value);
+            const discPct = parseFloat(document.getElementById('nego-discount-slider').value) || 0;
+
+            const dealPrice = Math.round(grandTotal * (1 - discPct / 100));
+            const ppnRate = (Number(appState.rabSettings.ppnPct) || 0) / 100;
+            const pphRate = (Number(appState.rabSettings.pphPct) || 0) / 100;
+
+            // Extract DPP from deal price
+            const dppDeal = dealPrice / (1 + ppnRate + pphRate);
+            const taxTotal = Math.round(dppDeal * (ppnRate + pphRate));
+            const netProfit = Math.round(dealPrice - taxTotal - totalModal);
+            const profitMarginOnModal = totalModal > 0 ? ((netProfit / totalModal) * 100).toFixed(1) : 0;
+
+            document.getElementById('nego-deal-price').innerText = formatRupiah(dealPrice);
+            document.getElementById('nego-tax-burden').innerText = `- ${formatRupiah(taxTotal)}`;
+            document.getElementById('nego-modal-burden').innerText = `- ${formatRupiah(totalModal)}`;
+            document.getElementById('nego-net-profit').innerText = formatRupiah(netProfit);
+
+            const statusEl = document.getElementById('nego-margin-status');
+            if (netProfit > 0) {
+                document.getElementById('nego-net-profit').className = 'font-mono text-xl font-extrabold text-emerald-400';
+                statusEl.className = 'text-[11px] text-emerald-400';
+                statusEl.innerText = `Profit Bersih +${profitMarginOnModal}% dari Modal`;
+            } else {
+                document.getElementById('nego-net-profit').className = 'font-mono text-xl font-extrabold text-rose-400';
+                statusEl.className = 'text-[11px] text-rose-400';
+                statusEl.innerText = `Peringatan: Harga di bawah titik impas modal!`;
+            }
+        }
+
+        function calculateTerminSchedule() {
+            const { grandTotal } = getRabTotalsSnapshot();
+            document.getElementById('termin-contract-total').innerText = formatRupiah(grandTotal);
+
+            const scheme = document.getElementById('termin-scheme').value;
+            const pphRate = (Number(appState.rabSettings.pphPct) || 0) / 100;
+            const ppnRate = (Number(appState.rabSettings.ppnPct) || 0) / 100;
+
+            const stagesMap = {
+                '30-40-25-5': [
+                    { name: 'Uang Muka (DP)', pct: 30 },
+                    { name: 'Termin 1 (Progress Fisik 50%)', pct: 40 },
+                    { name: 'Termin 2 (BAST 100%)', pct: 25 },
+                    { name: 'Retensi Masa Pemeliharaan', pct: 5 }
+                ],
+                '20-50-25-5': [
+                    { name: 'Uang Muka (DP)', pct: 20 },
+                    { name: 'Termin 1 (Progress Fisik 60%)', pct: 50 },
+                    { name: 'Termin 2 (BAST 100%)', pct: 25 },
+                    { name: 'Retensi Masa Pemeliharaan', pct: 5 }
+                ],
+                '0-95-5': [
+                    { name: 'Pembayaran Serah Terima (BAST)', pct: 95 },
+                    { name: 'Retensi Masa Pemeliharaan', pct: 5 }
+                ],
+                '0-100': [
+                    { name: 'Pembayaran Sekaligus 100% (BAST)', pct: 100 }
+                ]
+            };
+
+            const tbody = document.getElementById('termin-tbody');
+            tbody.innerHTML = '';
+
+            (stagesMap[scheme] || []).forEach(st => {
+                const grossStage = Math.round(grandTotal * (st.pct / 100));
+                const dppStage = grossStage / (1 + ppnRate + pphRate);
+                const pphStage = Math.round(dppStage * pphRate);
+                const netStage = grossStage - pphStage;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-semibold text-slate-800">${st.name}</td>
+                    <td class="py-2.5 px-3 text-center font-bold text-blue-700">${st.pct}%</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-slate-700">${formatRupiah(grossStage)}</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-extrabold text-emerald-700">${formatRupiah(netStage)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderChecklist() {
+            const grid = document.getElementById('checklist-grid');
+            grid.innerHTML = '';
+
+            let doneCount = 0;
+            appState.checklist.forEach(item => {
+                if (item.done) doneCount++;
+                const card = document.createElement('div');
+                card.onclick = () => toggleChecklistItem(item.id);
+                card.className = `p-3.5 rounded-xl border transition cursor-pointer flex items-start gap-3 ${item.done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/70 border-slate-200 hover:border-amber-400'}`;
+                card.innerHTML = `
+                    <div class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${item.done ? 'bg-emerald-600 text-white' : 'bg-white border-2 border-slate-300'}">
+                        ${item.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold ${item.done ? 'text-emerald-950 line-through' : 'text-slate-900'}">${item.title}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('checklist-progress-badge').innerText = `${doneCount} / ${appState.checklist.length} Selesai`;
+        }
+
+        function toggleChecklistItem(id) {
+            const idx = appState.checklist.findIndex(x => x.id === id);
+            if (idx !== -1) {
+                appState.checklist[idx].done = !appState.checklist[idx].done;
+                saveAppState();
+                renderChecklist();
+            }
+        }
+
+        function resetChecklist() {
+            appState.checklist.forEach(x => x.done = false);
+            saveAppState();
+            renderChecklist();
+            showToast('Checklist dokumen direset', 'info');
+        }
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateTwoWayTax();
+            renderTaxHistory();
+            loadRabMetaToInputs();
+            renderRabTable();
+            loadInvoiceToInputs();
+            renderInvoiceAndFaktur();
+            (function(){
+                const inp = document.getElementById('fp-penjual-npwp-input');
+                const disp = document.getElementById('fp-penjual-npwp');
+                const v = appState.sellerNpwp || '';
+                if (inp) inp.value = v;
+                if (disp) disp.innerText = v || '-';
+            })();
+            populateNegoDiscountDropdown();
+            syncRabToNegotiation(false);
+            calculateTerminSchedule();
+            renderChecklist();
+        });
+    </script>
+</body>
+</html>

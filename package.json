@@ -1,0 +1,53 @@
+{
+  "name": "kalkulator-pajak-rab-tht",
+  "version": "1.0.0",
+  "description": "Kalkulator Pajak (PPN + PPh), RAB, Invoice & Faktur Pajak — CV. TRI HASTA TUNGGALINDO",
+  "main": "main.cjs",
+  "private": true,
+  "author": "CV. TRI HASTA TUNGGALINDO",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64",
+    "icons": "python scripts/make-icons.py"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "build": {
+    "appId": "id.trihastatunggalindo.kalkulatorpajakrab",
+    "productName": "Kalkulator Pajak & RAB THT",
+    "copyright": "Copyright © 2026 CV. TRI HASTA TUNGGALINDO",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "www/**",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kalkulator Pajak & RAB THT",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

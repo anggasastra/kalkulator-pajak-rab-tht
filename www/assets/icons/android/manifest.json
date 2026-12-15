@@ -1,0 +1,10 @@
+{
+  "androidDensities": [
+    "mdpi",
+    "hdpi",
+    "xhdpi",
+    "xxhdpi",
+    "xxxhdpi"
+  ],
+  "note": "Copy maps to res/mipmap-* at build time via scripts/copy-android-icons.cjs; background tile is navy, foreground is logo art in the 66% safe zone."
+}
