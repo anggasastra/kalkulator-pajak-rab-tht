@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Kalkulator Pajak & RAB - CV. TRI HASTA TUNGGALINDO</title>
     <meta name="theme-color" content="#0f172a">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
@@ -285,6 +285,63 @@
         }
         .kop-mini-logo { height:40px; width:auto; display:block; }
 
+        /* ===== LAYOUT POLISH v1.1.0: konsisten & responsif semua device ===== */
+        html { -webkit-text-size-adjust: 100%; }
+        body { overflow-x: hidden; }
+        main { width: 100%; }
+
+        /* Nav: scroll horizontal 1 baris di < lg (bukan grid 2x2 pecah).
+           Selector berbasis .nav-tab-btn agar tetap aman setelah switchTab menulis ulang className. */
+        .tht-nav-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .tht-nav-scroll::-webkit-scrollbar { display: none; }
+        .tht-nav-scroll .nav-tab-btn { flex: 0 0 auto; white-space: nowrap; }
+        @media (min-width: 1024px) { .tht-nav-scroll { overflow: visible; } }
+
+        /* Kartu ringkasan: selalu 2 kolom di HP, 4 di desktop */
+        .tht-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        @media (min-width: 1024px) { .tht-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .tht-stat-grid > * { min-width: 0; }
+
+        /* Toolbar: wrap rapi, tombol tidak terpotong */
+        .tht-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+        .tht-toolbar .btn { flex: 0 1 auto; }
+        @media (max-width: 639px) {
+            .tht-toolbar .btn { flex: 1 1 calc(50% - 0.25rem); }
+        }
+
+        /* Tabel: min-width agar scroll horizontal, bukan gepeng */
+        .tht-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 0.75rem; }
+        .tht-table-scroll table { min-width: 720px; }
+        .tht-table-scroll table.tht-table-wide { min-width: 900px; }
+        @media print { .tht-table-scroll { overflow: visible; } .tht-table-scroll table { min-width: 0; } }
+
+        /* Form grid: 1 kolom HP kecil, 2 kolom tablet, 12 kolom desktop */
+        .tht-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+        @media (min-width: 640px) { .tht-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) {
+            .tht-form-grid.cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .tht-form-grid.cols-12 > .span-5 { grid-column: span 5 / span 5; }
+            .tht-form-grid.cols-12 > .span-4 { grid-column: span 4 / span 4; }
+            .tht-form-grid.cols-12 > .span-3 { grid-column: span 3 / span 3; }
+            .tht-form-grid.cols-12 > .span-2 { grid-column: span 2 / span 2; }
+        }
+        .tht-form-grid > * { min-width: 0; }
+
+        /* Modal DB harga: stack di HP */
+        .tht-db-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
+        .tht-db-row .db-sat { grid-column: 1 / -1; }
+        @media (min-width: 640px) {
+            .tht-db-row { grid-template-columns: minmax(0, 1fr) 5.5rem 8.5rem 2.25rem; }
+            .tht-db-row .db-sat { grid-column: auto; }
+        }
+
+        /* Input tidak zoom otomatis di iOS/Android */
+        input, select, textarea { max-width: 100%; }
+        @media (max-width: 767px) {
+            input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+        }
+
+
         /* ===== IMPROVE: header tabel putih formal + polish profesional ===== */
         .rab-table thead tr { background: #ffffff !important; color: #0f172a !important; }
         .rab-table thead th { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; font-weight: 700; }
@@ -355,31 +412,26 @@
         <!-- Status Bar Navigation Tabs (2x2 Grid on Mobile <640px, Single Horizontal Bar on Tablet/Desktop >=640px) -->
         <nav aria-label="Menu Utama" class="bg-industrial-900/95 border-t border-slate-800/90">
             <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-1.5 sm:py-0 sm:flex sm:items-center sm:justify-between gap-2">
-                <div class="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-1 w-full sm:w-auto">
+                <div class="tht-nav-scroll flex items-center gap-1.5 sm:gap-1 w-full sm:w-auto">
                     <button type="button" onclick="switchTab('tax')" id="nav-btn-tax" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-bold border border-amber-500/40 sm:border-0 sm:border-b-2 sm:border-amber-500 text-amber-400 bg-amber-500/15 sm:bg-amber-500/5 transition-all">
                         <i class="fa-solid fa-calculator text-xs shrink-0"></i>
-                        <span class="sm:hidden truncate">Kalkulator Pajak</span>
-                        <span class="hidden sm:inline whitespace-nowrap">Kalkulator PPN + PPh</span>
+                        <span class="truncate">Kalkulator PPN + PPh</span>
                     </button>
                     <button type="button" onclick="switchTab('rab')" id="nav-btn-rab" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
                         <i class="fa-solid fa-file-invoice-dollar text-xs shrink-0"></i>
-                        <span class="sm:hidden truncate">Pembuat RAB</span>
-                        <span class="hidden sm:inline whitespace-nowrap">Pembuat RAB (Kop CV)</span>
+                        <span class="truncate">Pembuat RAB (Kop CV)</span>
                     </button>
                     <button type="button" onclick="switchTab('invoice')" id="nav-btn-invoice" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
                         <i class="fa-solid fa-receipt text-xs shrink-0"></i>
-                        <span class="sm:hidden truncate">Invoice & Faktur</span>
-                        <span class="hidden sm:inline whitespace-nowrap">Invoice & Faktur Pajak</span>
+                        <span class="truncate">Invoice & Faktur Pajak</span>
                     </button>
                     <button type="button" onclick="switchTab('projects')" id="nav-btn-projects" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
                         <i class="fa-solid fa-diagram-project text-xs shrink-0"></i>
-                        <span class="sm:hidden truncate">Rekap Proyek</span>
-                        <span class="hidden sm:inline whitespace-nowrap">Rekap Proyek</span>
+                        <span class="truncate">Rekap Proyek</span>
                     </button>
                     <button type="button" onclick="switchTab('tools')" id="nav-btn-tools" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
                         <i class="fa-solid fa-briefcase text-xs shrink-0"></i>
-                        <span class="sm:hidden truncate">Nego & Termin</span>
-                        <span class="hidden sm:inline whitespace-nowrap">Negosiasi, Termin & Checklist</span>
+                        <span class="truncate">Negosiasi, Termin & Checklist</span>
                     </button>
                 </div>
 
@@ -517,7 +569,7 @@
                         </div>
                     </div>
 
-                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2">
+                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <button type="button" onclick="copyTaxSummary('mode1')" class="btn btn-sm btn-secondary whitespace-nowrap">
                             <i class="fa-regular fa-copy"></i> Salin Rincian
                         </button>
@@ -578,7 +630,7 @@
                         </div>
                     </div>
 
-                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2">
+                    <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <button type="button" onclick="copyTaxSummary('mode2')" class="btn btn-sm btn-secondary whitespace-nowrap">
                             <i class="fa-regular fa-copy"></i> Salin Rincian
                         </button>
@@ -604,7 +656,7 @@
                 </div>
 
                 <!-- Desktop & Tablet Table View (Tampil >= 768px dengan scroll horizontal aman) -->
-                <div class="hidden md:block table-responsive">
+                <div class="hidden md:block tht-table-scroll">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-100/70 text-slate-600 uppercase border-b border-slate-200">
@@ -636,7 +688,7 @@
                         <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Rencana Anggaran Biaya (RAB)</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Input <strong>Harga Satuan Awal (Modal + Ongkir)</strong> &rarr; Otomatis menjadi <strong>Harga Satuan RAB (+40% Margin + PPN + PPh)</strong>.</p>
                     </div>
-                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div class="tht-toolbar shrink-0">
                         <button type="button" onclick="addNewRabRow()" class="btn btn-sm btn-amber whitespace-nowrap">
                             <i class="fa-solid fa-plus"></i> Tambah Baris Item
                         </button>
@@ -701,7 +753,7 @@
             </div>
 
             <!-- Internal Profitability Summary Bar (Hidden on Print) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+            <div class="tht-stat-grid no-print">
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
                     <span class="text-[11px] font-bold uppercase text-slate-500">Total Modal Awal (Beli + Ongkir)</span>
                     <div id="rab-stat-modal" class="font-mono text-lg sm:text-xl font-extrabold text-slate-800 mt-1">Rp 0</div>
@@ -802,8 +854,8 @@
                 </div>
 
                 <!-- Tabel Item RAB -->
-                <div class="table-responsive rounded-lg border border-slate-300">
-                    <table class="rab-table text-left text-xs">
+                <div class="tht-table-scroll rounded-lg border border-slate-300">
+                    <table class="rab-table text-left text-xs tht-table-wide">
                         <colgroup>
                             <col style="width: 44px;">
                             <col style="width: auto;">
@@ -860,25 +912,25 @@
                         </div>
                         <span class="badge-ok self-start">Tabel mulai kosong</span>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <div class="md:col-span-5">
+                    <div class="tht-form-grid cols-12 items-end">
+                        <div class="span-5">
                             <label for="rab-form-nama" class="block text-[11px] font-bold text-slate-600 mb-1">Uraian Pekerjaan / Barang</label>
                             <input type="text" id="rab-form-nama" list="tht-price-datalist" placeholder="Ketik / pilih dari database harga, mis. Kabel NYY..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-sm text-slate-900 bg-white">
                         </div>
-                        <div class="md:col-span-2">
+                        <div class="span-2">
                             <label for="rab-form-qty" class="block text-[11px] font-bold text-slate-600 mb-1">Volume</label>
                             <input type="number" id="rab-form-qty" value="1" min="0" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-sm text-slate-900 bg-white">
                         </div>
-                        <div class="md:col-span-2">
+                        <div class="span-2">
                             <label for="rab-form-satuan" class="block text-[11px] font-bold text-slate-600 mb-1">Satuan</label>
                             <input type="text" id="rab-form-satuan" value="Unit" placeholder="Unit/Meter/Ls..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-sm text-slate-900 bg-white">
                         </div>
-                        <div class="md:col-span-3">
+                        <div class="span-3">
                             <label for="rab-form-modal" class="block text-[11px] font-bold text-slate-600 mb-1">Harga Satuan Awal (Modal)</label>
                             <input type="number" id="rab-form-modal" value="0" min="0" step="100" class="w-full px-3 py-2 rounded-xl border border-amber-400 font-mono font-extrabold text-sm text-amber-900 bg-white">
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="tht-toolbar">
                         <button type="button" onclick="submitRabForm()" class="btn btn-sm btn-amber"><i class="fa-solid fa-plus"></i> Tambah ke Tabel RAB</button>
                         <button type="button" onclick="openPriceDbModal()" class="btn btn-sm btn-secondary"><i class="fa-solid fa-database"></i> Database Harga Satuan</button>
                         <span id="rab-form-hint" class="text-[11px] text-slate-500">Ketik uraian lalu pilih saran database untuk mengisi harga otomatis.</span>
@@ -925,7 +977,7 @@
                         <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Invoice Komersial & Faktur Pajak (e-Faktur)</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Terbitkan Invoice tagihan resmi dan ringkasan Faktur Pajak Keluaran secara otomatis atau tarik item langsung dari RAB.</p>
                     </div>
-                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div class="tht-toolbar shrink-0">
                         <button type="button" onclick="pullRabItemsToInvoice()" class="btn btn-sm btn-secondary whitespace-nowrap">
                             <i class="fa-solid fa-rotate text-blue-600"></i> Tarik Item dari RAB
                         </button>
@@ -1034,8 +1086,8 @@
                         </div>
 
                         <!-- Tabel Rincian Invoice -->
-                        <div class="table-responsive rounded-lg border border-slate-300">
-                            <table class="rab-table text-left text-xs">
+                        <div class="tht-table-scroll rounded-lg border border-slate-300">
+                            <table class="rab-table text-left text-xs tht-table-wide">
                                 <colgroup>
                                     <col style="width: 40px;">
                                     <col style="width: auto;">
@@ -1355,7 +1407,7 @@
                         <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Rekap Proyek & Status Pipeline</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Catatan proyek Draft → Terkirim → Disetujui → Selesai → Dibayar. Nilai proyek mengikuti Grand Total RAB saat ini.</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div class="tht-toolbar shrink-0">
                         <button type="button" onclick="exportBackupJson()" class="btn btn-sm btn-secondary whitespace-nowrap"><i class="fa-solid fa-download"></i> Backup JSON</button>
                         <label class="btn btn-sm btn-secondary whitespace-nowrap cursor-pointer"><i class="fa-solid fa-upload"></i> Restore JSON<input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(this)"></label>
                     </div>
@@ -1371,7 +1423,7 @@
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
                 <div class="table-responsive">
-                    <table class="rab-table text-left text-xs min-w-[760px]">
+                    <table class="rab-table text-left text-xs">
                         <thead><tr class="uppercase tracking-wider"><th class="border border-slate-300 py-3 px-3">Klien</th><th class="border border-slate-300 py-3 px-3">Proyek</th><th class="border border-slate-300 py-3 px-2 text-center">Tanggal</th><th class="border border-slate-300 py-3 px-2.5 text-right">Nilai (Grand Total RAB)</th><th class="border border-slate-300 py-3 px-2 text-center">Status</th><th class="border border-slate-300 py-3 px-2 text-center">Aksi</th></tr></thead>
                         <tbody id="projects-tbody" class="divide-y divide-slate-200"></tbody>
                     </table>
@@ -2661,11 +2713,11 @@
         function openPriceDbModal() {
             const db = getPriceDb();
             const rows = db.map((p, i) => `
-                <div class="grid grid-cols-12 gap-2 items-center p-2 rounded-lg border border-slate-200 bg-slate-50/70">
-                    <input type="text" value="${escapeHtmlText(p.nama)}" onchange="updatePriceDbRow(${i}, 'nama', this.value)" class="col-span-6 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white" placeholder="Uraian">
-                    <input type="text" value="${escapeHtmlText(p.satuan)}" onchange="updatePriceDbRow(${i}, 'satuan', this.value)" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white text-center" placeholder="Satuan">
-                    <input type="number" value="${Number(p.modalAwal) || 0}" min="0" step="100" onchange="updatePriceDbRow(${i}, 'modalAwal', Number(this.value))" class="col-span-3 px-2 py-1.5 rounded-lg border border-amber-300 text-xs font-mono font-bold bg-white text-right" placeholder="Modal">
-                    <button type="button" onclick="removePriceDbRow(${i})" class="col-span-1 btn btn-xs btn-danger justify-center"><i class="fa-solid fa-trash-can"></i></button>
+                <div class="tht-db-row p-2 rounded-lg border border-slate-200 bg-slate-50/70">
+                    <input type="text" value="${escapeHtmlText(p.nama)}" onchange="updatePriceDbRow(${i}, 'nama', this.value)" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white min-w-0" placeholder="Uraian">
+                    <input type="text" value="${escapeHtmlText(p.satuan)}" onchange="updatePriceDbRow(${i}, 'satuan', this.value)" class="db-sat px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white text-center" placeholder="Satuan">
+                    <input type="number" value="${Number(p.modalAwal) || 0}" min="0" step="100" onchange="updatePriceDbRow(${i}, 'modalAwal', Number(this.value))" class="px-2 py-1.5 rounded-lg border border-amber-300 text-xs font-mono font-bold bg-white text-right min-w-0" placeholder="Modal">
+                    <button type="button" onclick="removePriceDbRow(${i})" class="btn btn-xs btn-danger justify-center"><i class="fa-solid fa-trash-can"></i></button>
                 </div>`).join('');
             document.getElementById('modal-title').innerText = 'Database Harga Satuan — CV. TRI HASTA TUNGGALINDO';
             document.getElementById('modal-body').innerHTML = `<div class="space-y-2">${rows || '<p class="text-xs text-slate-400 text-center py-6">Database kosong.</p>'}</div>`;
