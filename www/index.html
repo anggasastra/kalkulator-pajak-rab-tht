@@ -335,6 +335,7 @@
             .tht-db-row .db-sat { grid-column: auto; }
         }
 
+        .tht-param-grid > * { min-width: 0; }
         /* Input tidak zoom otomatis di iOS/Android */
         input, select, textarea { max-width: 100%; }
         @media (max-width: 767px) {
@@ -683,12 +684,12 @@
 
             <!-- Toolbar & Formula Settings (Hidden on Print) -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 no-print">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-col gap-3">
                     <div class="min-w-0">
-                        <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Rencana Anggaran Biaya (RAB)</h2>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Pembuat Rencana Anggaran Biaya (RAB)</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Input <strong>Harga Satuan Awal (Modal + Ongkir)</strong> &rarr; Otomatis menjadi <strong>Harga Satuan RAB (+40% Margin + PPN + PPh)</strong>.</p>
                     </div>
-                    <div class="tht-toolbar shrink-0">
+                    <div class="tht-toolbar w-full">
                         <button type="button" onclick="addNewRabRow()" class="btn btn-sm btn-amber whitespace-nowrap">
                             <i class="fa-solid fa-plus"></i> Tambah Baris Item
                         </button>
@@ -717,7 +718,7 @@
                 </div>
 
                 <!-- Parameter Markup & Pajak Global RAB -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
+                <div class="tht-param-grid grid grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Persentase Margin / Keuntungan (%)</label>
                         <div class="flex items-center gap-2">
@@ -972,7 +973,7 @@
 
             <!-- Control Bar Invoice & Faktur Pajak -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 no-print">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-col gap-3">
                     <div class="min-w-0">
                         <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Pembuat Invoice Komersial & Faktur Pajak (e-Faktur)</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Terbitkan Invoice tagihan resmi dan ringkasan Faktur Pajak Keluaran secara otomatis atau tarik item langsung dari RAB.</p>
@@ -997,7 +998,7 @@
                 </div>
 
                 <!-- Pengaturan Pajak & Rekening Pembayaran -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
+                <div class="tht-param-grid grid grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 bg-slate-50/70 p-3.5 rounded-xl items-end">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">Kode Transaksi Faktur Pajak</label>
                         <select id="inv-kode-faktur" onchange="saveAndRenderInvoice()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 bg-white h-[38px]">
@@ -1402,7 +1403,7 @@
         <!-- ===================================================================== -->
         <section id="view-projects" class="tab-view hidden space-y-5 sm:space-y-6">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4 no-print">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-col gap-3">
                     <div class="min-w-0">
                         <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Rekap Proyek & Status Pipeline</h2>
                         <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Catatan proyek Draft → Terkirim → Disetujui → Selesai → Dibayar. Nilai proyek mengikuti Grand Total RAB saat ini.</p>
