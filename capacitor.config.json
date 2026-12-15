@@ -1,6 +1,6 @@
 {
   "appId": "id.trihastatunggalindo.kalkulatorpajakrab",
-  "appName": "Kalkulator Pajak & RAB THT",
+  "appName": "Kalkulator Pajak & RAB",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

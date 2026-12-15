@@ -1,4 +1,4 @@
-// Kalkulator Pajak & RAB — CV. TRI HASTA TUNGGALINDO (Electron main process)
+// Kalkulator Pajak & RAB — aplikasi kalkulator universal (Electron main process)
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');

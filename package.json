@@ -1,10 +1,10 @@
 {
   "name": "kalkulator-pajak-rab-tht",
-  "version": "1.0.0",
-  "description": "Kalkulator Pajak (PPN + PPh), RAB, Invoice & Faktur Pajak — CV. TRI HASTA TUNGGALINDO",
+  "version": "1.2.0",
+  "description": "Kalkulator Pajak (PPN + PPh), RAB, Invoice & Faktur Pajak — aplikasi kalkulator universal",
   "main": "main.cjs",
   "private": true,
-  "author": "CV. TRI HASTA TUNGGALINDO",
+  "author": "",
   "scripts": {
     "start": "electron .",
     "build:win": "electron-builder --win --x64",
