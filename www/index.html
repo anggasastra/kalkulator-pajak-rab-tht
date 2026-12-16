@@ -304,6 +304,30 @@
 
         /* Nav: scroll horizontal 1 baris di < lg (bukan grid 2x2 pecah).
            Selector berbasis .nav-tab-btn agar tetap aman setelah switchTab menulis ulang className. */
+        /* ===== Status bar: grup menu dropdown (v1.5.0) ===== */
+        .nav-group { position: relative; flex: 0 0 auto; }
+        .nav-group-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .8rem; border-radius: .6rem; font-size: 11.5px; font-weight: 700; color: #cbd5e1; background: rgba(2, 6, 23, .35); border: 1px solid #1e293b; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+        .nav-group-btn:hover { color: #fff; border-color: #475569; background: #1e293b; }
+        .nav-group-btn > i:first-child { font-size: 11px; }
+        .nav-caret { font-size: 8px; opacity: .55; transition: transform .15s ease; }
+        .nav-group.is-open .nav-caret { transform: rotate(180deg); }
+        .nav-group.is-active > .nav-group-btn { color: #fbbf24; border-color: rgba(245, 158, 11, .45); background: rgba(245, 158, 11, .12); }
+        .nav-group.is-open > .nav-group-btn { color: #fff; border-color: #64748b; background: #1e293b; }
+        .nav-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; display: none; min-width: 268px; max-width: min(86vw, 330px); padding: .3rem; background: #0b1220; border: 1px solid #1e293b; border-radius: .8rem; box-shadow: 0 20px 44px rgba(0, 0, 0, .6); }
+        .nav-group.is-open .nav-menu { display: block; }
+        .nav-item { display: flex; align-items: flex-start; gap: .55rem; width: 100%; padding: .5rem .55rem; border: 0; border-radius: .55rem; background: transparent; color: #cbd5e1; text-align: left; cursor: pointer; }
+        .nav-item:hover { background: #1e293b; color: #fff; }
+        .nav-item i { font-size: 11px; margin-top: .28rem; color: #64748b; }
+        .nav-item span { display: block; min-width: 0; }
+        .nav-item strong { display: block; font-size: 12px; font-weight: 700; line-height: 1.35; }
+        .nav-item small { display: block; font-size: 10px; font-weight: 500; color: #64748b; line-height: 1.3; margin-top: 1px; }
+        .nav-item.is-active { background: rgba(245, 158, 11, .14); color: #fbbf24; }
+        .nav-item.is-active i, .nav-item.is-active small { color: rgba(251, 191, 36, .85); }
+        @media (max-width: 640px) {
+            .tht-nav-scroll { flex-wrap: wrap; overflow: visible; row-gap: .4rem; }
+            .nav-group { display: contents; }
+            .nav-menu { position: static; flex: 1 1 100%; width: 100%; max-width: none; min-width: 0; margin-top: .1rem; }
+        }
         .tht-nav-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .tht-nav-scroll::-webkit-scrollbar { display: none; }
         .tht-nav-scroll .nav-tab-btn { flex: 0 0 auto; white-space: nowrap; }
@@ -479,42 +503,119 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>Auto-Save Lokal</span>
                 <span class="text-slate-500">|</span>
-                <span>v1.4.0</span>
+                <span>v1.5.0</span>
             </div>
         </div>
 
         <!-- Status Bar Navigation Tabs (2x2 Grid on Mobile <640px, Single Horizontal Bar on Tablet/Desktop >=640px) -->
         <nav aria-label="Menu Utama" class="bg-industrial-900/95 border-t border-slate-800/90">
             <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-1.5 sm:py-0 sm:flex sm:items-center sm:justify-between gap-2">
-                <div class="tht-nav-scroll flex items-center gap-1.5 sm:gap-1 w-full sm:w-auto">
-                    <button type="button" onclick="switchTab('tax')" id="nav-btn-tax" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-bold border border-amber-500/40 sm:border-0 sm:border-b-2 sm:border-amber-500 text-amber-400 bg-amber-500/15 sm:bg-amber-500/5 transition-all">
-                        <i class="fa-solid fa-calculator text-xs shrink-0"></i>
-                        <span class="truncate">Kalkulator PPN + PPh</span>
+                <div class="tht-nav-scroll flex items-center gap-1.5 sm:gap-1 w-full sm:w-auto" id="tht-nav-groups">
+                <div class="nav-group" data-group="pajak">
+                    <button type="button" class="nav-group-btn" id="nav-group-pajak" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup('pajak', event)">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Pajak</span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </button>
-                    <button type="button" onclick="switchTab('rab')" id="nav-btn-rab" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-file-invoice-dollar text-xs shrink-0"></i>
-                        <span class="truncate">Pembuat RAB (Kop CV)</span>
+                    <div class="nav-menu" id="nav-menu-pajak" role="menu">
+                        <button type="button" class="nav-item" role="menuitem" data-tab="tax" data-section="" onclick="navGo('tax', '')">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span><strong>Kalkulator PPN + PPh</strong><small>Hitung pajak 2 arah dari nilai</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-pajak" onclick="navGo('business', 'sec-pajak')">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span><strong>Rekap Pajak Bulanan</strong><small>PPN, PPh & hasil akhir per bulan</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-group" data-group="pekerjaan">
+                    <button type="button" class="nav-group-btn" id="nav-group-pekerjaan" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup('pekerjaan', event)">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>RAB & Proyek</span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </button>
-                    <button type="button" onclick="switchTab('invoice')" id="nav-btn-invoice" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-receipt text-xs shrink-0"></i>
-                        <span class="truncate">Invoice & Faktur Pajak</span>
+                    <div class="nav-menu" id="nav-menu-pekerjaan" role="menu">
+                        <button type="button" class="nav-item" role="menuitem" data-tab="rab" data-section="" onclick="navGo('rab', '')">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            <span><strong>Pembuat RAB (Kop CV)</strong><small>RAB otomatis + kop resmi</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="projects" data-section="" onclick="navGo('projects', '')">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span><strong>Rekap Proyek</strong><small>Pipeline Draft sampai Dibayar</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="tools" data-section="" onclick="navGo('tools', '')">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span><strong>Negosiasi, Termin & Checklist</strong><small>Simulasi profit, termin & administrasi</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-group" data-group="dokumen">
+                    <button type="button" class="nav-group-btn" id="nav-group-dokumen" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup('dokumen', event)">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Dokumen</span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </button>
-                    <button type="button" onclick="switchTab('projects')" id="nav-btn-projects" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-diagram-project text-xs shrink-0"></i>
-                        <span class="truncate">Rekap Proyek</span>
+                    <div class="nav-menu" id="nav-menu-dokumen" role="menu">
+                        <button type="button" class="nav-item" role="menuitem" data-tab="invoice" data-section="" onclick="navGo('invoice', '')">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span><strong>Invoice & Faktur Pajak</strong><small>Tagihan & e-Faktur</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-dokumen" onclick="navGo('business', 'sec-dokumen')">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span><strong>Penawaran & BAST</strong><small>Surat penawaran otomatis dari RAB</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-group" data-group="keuangan">
+                    <button type="button" class="nav-group-btn" id="nav-group-keuangan" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup('keuangan', event)">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <span>Keuangan</span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </button>
-                    <button type="button" onclick="switchTab('business')" id="nav-btn-business" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-hand-holding-dollar text-xs shrink-0"></i>
-                        <span class="truncate">Bisnis & Proyek</span>
+                    <div class="nav-menu" id="nav-menu-keuangan" role="menu">
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-bayar" onclick="navGo('business', 'sec-bayar')">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span><strong>Pembayaran & Piutang</strong><small>Uang masuk per proyek</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-hok" onclick="navGo('business', 'sec-hok')">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                            <span><strong>HOK Tukang / Helper</strong><small>Hari kerja & upah harian</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-stok" onclick="navGo('business', 'sec-stok')">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <span><strong>Stok Material</strong><small>Stok + harga beli terakhir</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-foto" onclick="navGo('business', 'sec-foto')">
+                            <i class="fa-solid fa-camera"></i>
+                            <span><strong>Foto Progres</strong><small>Dokumentasi lapangan</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="business" data-section="sec-backup" onclick="navGo('business', 'sec-backup')">
+                            <i class="fa-solid fa-database"></i>
+                            <span><strong>Mirror & Backup</strong><small>Cadangan otomatis database</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-group" data-group="karyawan">
+                    <button type="button" class="nav-group-btn" id="nav-group-karyawan" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup('karyawan', event)">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Karyawan</span>
+                        <i class="fa-solid fa-chevron-down nav-caret"></i>
                     </button>
-                    <button type="button" onclick="switchTab('employees')" id="nav-btn-employees" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-users-gear text-xs shrink-0"></i>
-                        <span class="truncate">Karyawan & Absensi</span>
-                    </button>
-                    <button type="button" onclick="switchTab('tools')" id="nav-btn-tools" class="nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all">
-                        <i class="fa-solid fa-briefcase text-xs shrink-0"></i>
-                        <span class="truncate">Negosiasi, Termin & Checklist</span>
-                    </button>
+                    <div class="nav-menu" id="nav-menu-karyawan" role="menu">
+                        <button type="button" class="nav-item" role="menuitem" data-tab="employees" data-section="sec-emp" onclick="navGo('employees', 'sec-emp')">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span><strong>Data Karyawan</strong><small>Tambah, edit & status karyawan</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="employees" data-section="sec-absensi" onclick="navGo('employees', 'sec-absensi')">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span><strong>Absensi</strong><small>Input manual & import JSON/CSV</small></span>
+                        </button>
+                        <button type="button" class="nav-item" role="menuitem" data-tab="employees" data-section="sec-slip" onclick="navGo('employees', 'sec-slip')">
+                            <i class="fa-solid fa-money-check-dollar"></i>
+                            <span><strong>Slip Gaji</strong><small>Komponen gaji, potongan & PPh 21</small></span>
+                        </button>
+                    </div>
+                </div>
                 </div>
 
                 <!-- Right Live Status Indicator on Desktop -->
@@ -1573,7 +1674,7 @@
             </div>
 
             <!-- 1. REKAP PEMBAYARAN & PIUTANG -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-bayar" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Rekap Pembayaran &amp; Piutang</h3>
@@ -1608,7 +1709,7 @@
             </div>
 
             <!-- 2. HOK TUKANG/HELPER PER PROYEK -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-hok" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div>
                     <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-helmet-safety text-amber-600"></i> HOK Tukang/Helper per Proyek</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5">Hari Orang Kerja: hari × upah per hari, dikelompokkan per proyek &amp; peran.</p>
@@ -1639,7 +1740,7 @@
             </div>
 
             <!-- 3. STOK MATERIAL + HARGA BELI TERAKHIR -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-stok" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div>
                     <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-boxes-stacked text-blue-600"></i> Stok Material + Harga Beli Terakhir</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5">Mutasi masuk/keluar gudang. Harga beli terakhir otomatis memperbarui Database Harga (modal awal) RAB.</p>
@@ -1674,7 +1775,7 @@
             </div>
 
             <!-- 4. FOTO DOKUMENTASI PROGRES -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-foto" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-camera text-rose-600"></i> Foto Dokumentasi Progres</h3>
@@ -1693,7 +1794,7 @@
             </div>
 
             <!-- 5. REKAP PAJAK BULANAN (DETAIL) -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-pajak" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-calculator text-blue-600"></i> Rekap Pajak Bulanan</h3>
@@ -1729,7 +1830,7 @@
 
             <!-- 6. DOKUMEN PENAWARAN & BAST -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+                <div id="sec-dokumen" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-file-contract text-amber-600"></i> Surat Penawaran (Otomatis dari RAB)</h3>
                         <p class="text-[11px] text-slate-500 mt-0.5">Isi RAB di tab Pembuat RAB, lalu dokumen ini mengikuti nomor, klien, item &amp; totalnya.</p>
@@ -1768,7 +1869,7 @@
             </div>
 
             <!-- 7. MIRROR DATABASE + BACKUP OTOMATIS -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
+            <div id="sec-backup" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
                 <div>
                     <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-database text-indigo-600"></i> Mirror Database &amp; Backup Otomatis</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5">Di aplikasi desktop (Electron), setiap perubahan otomatis di-mirror ke folder data aplikasi (<span class="font-mono">tht-latest.json</span> + snapshot berkala) &mdash; termasuk database nomor anti-duplikat. Di browser/web, unduh Backup JSON secara berkala.</p>
@@ -1792,7 +1893,7 @@
         </section>
         <!-- ================= TAB: KARYAWAN (CRUD + ABSENSI + SLIP GAJI) v1.4.0 ================= -->
         <section id="view-employees" class="tab-view space-y-5 sm:space-y-6 hidden">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-emp" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-users-gear text-indigo-600"></i> Data Karyawan</h3>
@@ -1819,7 +1920,7 @@
                 <p id="emp-empty" class="hidden text-center text-xs text-slate-400 py-4">Belum ada karyawan. Klik Tambah Karyawan.</p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-absensi" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-calendar-check text-emerald-600"></i> Absensi Karyawan</h3>
@@ -1855,7 +1956,7 @@
                 <p id="abs-empty" class="hidden text-center text-xs text-slate-400 py-4">Belum ada absensi pada bulan terpilih.</p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
+            <div id="sec-slip" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-4">
                 <div>
                     <h3 class="font-extrabold text-sm text-slate-900"><i class="fa-solid fa-money-check-dollar text-amber-600"></i> Slip Gaji</h3>
                     <p class="text-[11px] text-slate-500 mt-0.5">Gaji pokok + tunjangan &minus; potongan (termasuk kasbon &amp; PPh 21 sederhana). HOK otomatis masuk bila karyawan terkait.</p>
@@ -2233,17 +2334,66 @@
             closeConfirmModal();
         }
 
-        function switchTab(tabId) {
+
+        // =====================================================================
+        // NAVIGASI GRUP (v1.5.0) — status bar hanya berisi kelompok fitur
+        // =====================================================================
+        function closeNavMenus(exceptGroup) {
+            document.querySelectorAll('.nav-group').forEach(function (grp) {
+                if (exceptGroup && grp.dataset.group === exceptGroup) return;
+                grp.classList.remove('is-open');
+                const btn = grp.querySelector('.nav-group-btn');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        function toggleNavGroup(groupKey, ev) {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            const grp = document.querySelector('.nav-group[data-group="' + groupKey + '"]');
+            if (!grp) return;
+            const willOpen = !grp.classList.contains('is-open');
+            closeNavMenus();
+            if (willOpen) {
+                grp.classList.add('is-open');
+                const btn = grp.querySelector('.nav-group-btn');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        function navGo(tabId, sectionId) {
+            closeNavMenus();
+            switchTab(tabId, sectionId || '');
+        }
+
+        function syncNavActive(tabId, sectionId) {
+            document.querySelectorAll('.nav-group').forEach(function (grp) { grp.classList.remove('is-active'); });
+            document.querySelectorAll('.nav-item').forEach(function (it) { it.classList.remove('is-active'); });
+
+            const items = document.querySelectorAll('.nav-item[data-tab="' + tabId + '"]');
+            let target = null;
+            items.forEach(function (it) {
+                if (!target && (it.dataset.section || '') === (sectionId || '')) target = it;
+            });
+            if (!target && items.length) target = items[0];
+            if (!target) return;
+            target.classList.add('is-active');
+            const grp = target.closest('.nav-group');
+            if (grp) grp.classList.add('is-active');
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest || !e.target.closest('.nav-group')) closeNavMenus();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeNavMenus();
+        });
+
+        function switchTab(tabId, sectionId) {
+            closeNavMenus();
             document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${tabId}`).classList.remove('hidden');
 
-            const inactiveTabClass = 'nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-semibold border border-slate-800 sm:border-0 sm:border-b-2 sm:border-transparent text-slate-300 sm:text-slate-400 bg-industrial-950/50 sm:bg-transparent hover:text-white hover:border-slate-300 transition-all';
-            const activeTabClass = 'nav-tab-btn flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-none text-[11px] sm:text-xs font-bold border border-amber-500/40 sm:border-0 sm:border-b-2 sm:border-amber-500 text-amber-400 bg-amber-500/15 sm:bg-amber-500/5 transition-all';
-
-            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                btn.className = inactiveTabClass;
-            });
-            document.getElementById(`nav-btn-${tabId}`).className = activeTabClass;
+            syncNavActive(tabId, sectionId || '');
 
             if (tabId === 'rab' || tabId === 'invoice') {
                 resizeAllRabTextareas();
@@ -2257,6 +2407,12 @@
             }
             if (tabId === 'employees') {
                 renderEmployeesAll();
+            }
+            if (sectionId) {
+                setTimeout(function () {
+                    const target = document.getElementById(sectionId);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 90);
             }
         }
 
@@ -5876,6 +6032,7 @@
             applyKop();
             applySignImages();
             showInvoiceDoc(appState.uiDokumen === 'faktur' ? 'faktur' : 'invoice');
+            syncNavActive('tax', '');
         });
     </script>
 </body>
