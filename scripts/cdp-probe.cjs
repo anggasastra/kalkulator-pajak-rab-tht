@@ -24,6 +24,9 @@ async function main() {
   await send('Emulation.setDeviceMetricsOverride', {
     width: Number(w), height: Number(h), deviceScaleFactor: 1, mobile: Number(w) < 700,
   });
+  if (process.env.MEDIA) {
+    await send('Emulation.setEmulatedMedia', { media: process.env.MEDIA });
+  }
   await new Promise((r) => setTimeout(r, 500));
   const r = await send('Runtime.evaluate', {
     expression: fs.readFileSync(exprFile, 'utf8'), awaitPromise: true, returnByValue: true,
