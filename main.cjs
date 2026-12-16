@@ -89,7 +89,8 @@ ipcMain.handle('tht:print-to-pdf', async (_event, opts) => {
   const pdf = await win.webContents.printToPDF({
     printBackground: true,
     pageSize: 'A4',
-    margins: { marginType: 'none' },
+    // v1.4.0: margin cetak 12mm atas/bawah, 14mm kiri/kanan (setara @page di CSS)
+    margins: { top: 0.47, bottom: 0.47, left: 0.55, right: 0.55 },
   });
   fs.writeFileSync(filePath, pdf);
   return { saved: true, filePath };

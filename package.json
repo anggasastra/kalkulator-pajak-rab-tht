@@ -1,6 +1,6 @@
 {
   "name": "kalkulator-pajak-rab-tht",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Kalkulator Pajak (PPN + PPh), RAB, Invoice & Faktur Pajak — aplikasi kalkulator universal",
   "main": "main.cjs",
   "private": true,
