@@ -5,4 +5,5 @@ contextBridge.exposeInMainWorld('thtApi', {
   saveFile: (payload) => ipcRenderer.invoke('tht:save-file', payload),
   printToPdf: (opts) => ipcRenderer.invoke('tht:print-to-pdf', opts),
   writeBackup: (payload) => ipcRenderer.invoke('tht:write-backup', payload),
+  readBackup: () => ipcRenderer.invoke('tht:read-backup'),
 });
